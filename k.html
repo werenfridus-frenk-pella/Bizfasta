@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vifurushi na Bei — BizFasta™ (Miezi 3 Bure)</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <style>
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #ffffff;
+            --card-bg: #f9fafb;
+            --green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: var(--bg);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-link img {
+            height: 36px;
+            width: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-link span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ================= HERO PRICING HEADER (CHATGPT STYLE) ================= */
+        .pricing-header {
+            text-align: center;
+            padding: 50px 5% 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .trial-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1.5px solid #a7f3d0;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .pricing-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.6px;
+            margin-bottom: 12px;
+        }
+
+        .pricing-header p {
+            color: var(--muted);
+            font-size: 16px;
+            margin-bottom: 26px;
+        }
+
+        /* ================= BILLING TOGGLE (MWEZI VS MWAKA) ================= */
+        .billing-toggle {
+            display: inline-flex;
+            background: #f3f4f6;
+            padding: 5px;
+            border-radius: 50px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .toggle-btn {
+            border: none;
+            background: transparent;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--dark);
+            color: var(--bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .save-tag {
+            background: var(--orange);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 4px;
+        }
+
+        /* ================= PRICING CARDS (CHATGPT CLEAN GRID) ================= */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 20px 5% 60px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .plan-box {
+            background: var(--bg);
+            border: 1.5px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.25s;
+            position: relative;
+        }
+
+        .plan-box:hover {
+            border-color: #9ca3af;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-box.featured {
+            background: var(--orange-light);
+            border: 2.5px solid var(--orange);
+            box-shadow: 0 18px 40px rgba(255, 107, 0, 0.14);
+        }
+
+        .badge-top {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .plan-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .plan-sub {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .price-amount {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .trial-note {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .btn-cta {
+            width: 100%;
+            padding: 13px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            margin-bottom: 24px;
+        }
+
+        .btn-outline {
+            background: var(--bg);
+            border: 1.5px solid #d1d5db;
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--dark);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.28);
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-dark);
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .features-list {
+            list-style: none;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+
+        .features-list li {
+            font-size: 14.5px;
+            margin-bottom: 12px;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text);
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .plan-box.featured .features-list li::before {
+            color: var(--orange);
+        }
+
+        /* ================= CURRENT PLAN STATUS ================= */
+        .status-footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 16px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--dark);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html">🏪 Biashara</a>
+            <a href="bidhaa.html">📦 Bidhaa</a>
+            <a href="mauzo.html">💰 Mauzo</a>
+            <a href="suppliers.html">🚚 Suppliers</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+            <a href="vifurushi.html" class="active">💳 Vifurushi</a>
+        </nav>
+    </header>
+
+    <section class="pricing-header">
+        <div class="trial-pill">🎁 OFA MAALUM: Tumia Bure Kwa Miezi 3 (Siku 90) Kwenye Vifurushi Vyote!</div>
+        <h1>Boresha Biashara Yako Kwa <span>BizFasta™</span></h1>
+        <p>Anza majaribio yako ya miezi 3 bure leo. Badilisha au sitisha kifurushi wakati wowote bila masharti magumu.</p>
+
+        <div class="billing-toggle">
+            <button class="toggle-btn active" id="btn-monthly" onclick="setBilling('monthly')">Lipia Kwa Mwezi</button>
+            <button class="toggle-btn" id="btn-yearly" onclick="setBilling('yearly')">Lipia Kwa Mwaka <span class="save-tag">Okoa 20%</span></button>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="plans-grid">
+            <!-- PLAN 1: FREE -->
+            <div class="plan-box">
+                <div>
+                    <div class="plan-title">Free</div>
+f4f6;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--dark);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html">🏪 Biashara</a>
+            <a href="bidhaa.html">📦 Bidhaa</a>
+            <a href="mauzo.html">💰 Mauzo</a>
+            <a href="suppliers.html">🚚 Suppliers</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+            <a href="vifurushi.html" class="active">💳 Vifurushi</a>
+        </nav>
+    </header>
+
+    <section class="pricing-header">
+        <div class="trial-pill">🎁 OFA MAALUM: Tumia Bure Kwa Miezi 3 (Siku 90) Kwenye Vifurushi Vyote!</div>
+        <h1>Boresha Biashara Yako Kwa <span>BizFasta™</span></h1>
+        <p>Anza majaribio yako ya miezi 3 bure leo. Badilisha au sitisha kifurushi wakati wowote bila masharti magumu.</p>
+
+        <div class="billing-toggle">
+            <button class="toggle-btn active" id="btn-monthly" onclick="setBilling('monthly')">Lipia Kwa Mwezi</button>
+            <button class="toggle-btn" id="btn-yearly" onclick="setBilling('yearly')">Lipia Kwa Mwaka <span class="save-tag">Okoa 20%</span></button>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="plans-grid">
+            <!-- PLAN 1: FREE -->
+            <div class="plan-box">
+                <div>
+                    <div class="plan-title">Free</div>
+                    <div class="plan-sub">Kwa wajasiriamali wadogo wanaoanza kuacha madaftari.</div>
+
+                    <div class="price-row">
+                        <span class="price-amount">TZS 0</span>
+                        <span class="price-period">/ mwezi</span>
+                    </div>
+                    <div class="trial-note">✔ Bure kabisa milele</div>
+
+                    <button class="btn-cta btn-outline" onclick="activatePlan('Free (TZS 0/mwezi)')">Kifurushi Chako cha Sasa</button>
+
+                    <ul class="features-list">
+                        <li>Kurekodi mauzo na matumizi ya kila siku</li>
+                        <li>Kusimamia hadi bidhaa 50 dukani</li>
+                        <li>Risiti za kidijitali za wateja</li>
+                        <li>Mtumiaji 1 (Mmiliki wa biashara)</li>
+                        <li>Ripoti za msingi za mauzo ya siku</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PLAN 2: PLUS (POPULAR) -->
+            <div class="plan-box featured">
+                <div class="badge-top">Popular</div>
+                <div>
+                    <div class="plan-title">Plus (Biashara Pro)</div>
+                    <div class="plan-sub">Ongeza mauzo, fungua duka mtandaoni na tumia AI.</div>
+
+                    <div class="price-row">
+                        <span class="price-amount" id="price-plus">TZS 25,000</span>
+                        <span class="price-period">/ mwezi</span>
+                    </div>
+                    <div class="trial-note">🎁 Miezi 3 ya Kwanza BURE (TZS 0), kisha baada ya siku 90</div>
+
+                    <button class="btn-cta btn-orange" onclick="activatePlan('Plus — Miezi 3 Bure (Kisha ' + document.getElementById('price-plus').innerText + '/mwezi)')">
+                        Anza Miezi 3 Bure &rarr;
+                    </button>
+
+                    <ul class="features-list">
+                        <li>Kila kitu kilichopo kwenye <strong>Free</strong></li>
+                        <li>Bidhaa zisizo na kikomo (Unlimited Stock)</li>
+                        <li><strong>Online Store</strong> (Uza mtandaoni bila mteja kufungua akaunti)</li>
+                        <li><strong>AI Business Assistant</strong> (Uchambuzi wa biashara & tahadhari za stock)</li>
+                        <li>Wafanyakazi hadi 5 wenye ruhusa tofauti</li>
+                        <li>Kusimamia Wateja (CRM) na Wasambazaji (Suppliers)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PLAN 3: BUSINESS -->
+            <div class="plan-box">
+                <div>
+                    <div class="plan-title">Business</div>
+                    <div class="plan-sub">Kwa makampuni makubwa, wasambazaji na maduka yenye matawi.</div>
+
+                    <div class="price-row">
+                        <span class="price-amount" id="price-biz">TZS 65,000</span>
+                        <span class="price-period">/ mwezi</span>
+                    </div>
+                    <div class="trial-note">🎁 Miezi 3 ya Kwanza BURE (TZS 0) kwa timu yako</div>
+
+                    <button class="btn-cta btn-dark" onclick="activatePlan('Business — Miezi 3 Bure (Kisha ' + document.getElementById('price-biz').innerText + '/mwezi)')">
+                        Jaribu Business Miezi 3 Bure &rarr;
+                    </button>
+
+                    <ul class="features-list">
+                        <li>Kila kitu kilichopo kwenye <strong>Plus</strong></li>
+                        <li>Matawi mengi (Multi-Branch Management)</li>
+                        <li>Wafanyakazi wasio na kikomo (Unlimited Team Roles)</li>
+                        <li>Ripoti za kina za fedha (P&L & Audit Logs)</li>
+                        <li>Integrations (Malipo ya simu & APIs)</li>
+                        <li>Msaada wa haraka wa kiufundi (24/7 Priority Support)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-footer">
+            Kifurushi kinachotumika sasa kwenye Workspace yako: <strong id="active-plan-text" style="color: var(--orange);">Free (TZS 0/mwezi)</strong>
+        </div>
+    </div>
+
+    <script>
+        const currentPlan = localStorage.getItem('bf_plan');
+        if (currentPlan) {
+            document.getElementById('active-plan-text').innerText = currentPlan;
+        }
+
+        function setBilling(cycle) {
+            document.getElementById('btn-monthly').classList.remove('active');
+            document.getElementById('btn-yearly').classList.remove('active');
+            document.getElementById('btn-' + cycle).classList.add('active');
+
+            if (cycle === 'yearly') {
+                document.getElementById('price-plus').innerText = 'TZS 20,000';
+                document.getElementById('price-biz').innerText = 'TZS 52,000';
+            } else {
+                document.getElementById('price-plus').innerText = 'TZS 25,000';
+                document.getElementById('price-biz').innerText = 'TZS 65,000';
+            }
+        }
+
+        function activatePlan(planName) {
+            localStorage.setItem('bf_plan', planName);
+            document.getElementById('active-plan-text').innerText = planName;
+            alert('Hongera! Umewasha kifurushi cha: ' + planName + '.\nFurahia miezi 3 ya majaribio bure!');
+            window.location.href = 'biashara.html';
+        }
+    </script>
+
+</body>
+</html>

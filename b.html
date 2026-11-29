@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kusimamia Biashara — BizFasta</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <style>
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-link img {
+            height: 38px;
+            width: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-link span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ================= PAGE BANNER ================= */
+        .page-banner {
+            background: var(--dark);
+            color: var(--white);
+            padding: 40px 5%;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .page-banner h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-banner p {
+            color: #d1d5db;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 35px 5%;
+        }
+
+        /* ================= WORKSPACE PROFILE CARD ================= */
+        .biz-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px;
+            border: 2px solid #fed7aa;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .biz-info h2 {
+            color: var(--dark);
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .biz-info p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .status-badge {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        /* ================= MODULES GRID ================= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid var(--orange);
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.2s;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.1);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .card span {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html" class="active">🏪 Biashara</a>
+            <a href="bidhaa.html">📦 Bidhaa</a>
+            <a href="mauzo.html">💰 Mauzo</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <h1>🏪 Kusimamia Biashara Yako (One Control Center)</h1>
+        <p>Badala ya kutumia madaftari mengi, simamia kila idara ya biashara yako kupitia kituo kimoja.</p>
+    </section>
+
+    <div class="container">
+        <div class="biz-card">
+            <div class="biz-info">
+                <h2>👟 Kibo Shoes Store (Duka la Viatu)</h2>
+                <p>Eneo: Kariakoo, Dar es Salaam | Aina: Retail (Viatu & Nguo)</p>
+            </div>
+            <div class="status-badge">● Workspace Iko Hewani</div>
+        </div>
+
+        <h3 style="margin-bottom: 18px; color: var(--dark);">Chagua Idara Unayotaka Kusimamia Sasa:</h3>
+
+        <div class="grid">
+            <a href="bidhaa.html" class="card">
+                <h3>📦 Kujua Bidhaa (Stock)</h3>
+                <p>Angalia una viatu vingapi dukani, bei zake na zile zinazokaribia kuisha.</p>
+                <span>Fungua Stock &rarr;</span>
+            </a>
+
+            <a href="mauzo.html" class="card">
+                <h3>💰 Mauzo na Matumizi</h3>
+                <p>Rekodi mauzo ya leo, toa risiti na fuatilia matumizi ya duka.</p>
+                <span>Fungua Mauzo &rarr;</span>
+            </a>
+
+            <a href="watu.html" class="card">
+                <h3>👥 Wateja na Wafanyakazi</h3>
+                <p>Hifadhi majina ya wateja wako na panga ruhusa za wafanyakazi.</p>
+                <span>Fungua Wateja & Staff &rarr;</span>
+            </a>
+
+            <a href="ukuaji.html" class="card">
+                <h3>📊 Kuona Ukuaji wa Biashara</h3>
+                <p>Pata ripoti ya faida na mwenendo wa mauzo ya wiki na mwezi.</p>
+                <span>Fungua Ripoti &rarr;</span>
+            </a>
+
+            <a href="masoko.html" class="card">
+                <h3>🌍 Online Store & Masoko</h3>
+                <p>Sambaza link ya duka lako mtandaoni ili wateja waweke oda.</p>
+                <span>Fungua Online Store &rarr;</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

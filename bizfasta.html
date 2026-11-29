@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizFasta — Manage. Grow. Trade Faster.</title>
+
+    <style>
+        /* ================= RANGI KUU ZA BIZFASTA ================= */
+        :root {
+            --orange-main: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark-slate: #111827;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-gray: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER & MENU ================= */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid #f3f4f6;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 14px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--dark-slate);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-link img {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-link span {
+            color: var(--orange-main);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-slate);
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--orange-main);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            padding: 10px 18px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--dark-slate);
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--orange-main);
+            color: var(--orange-main);
+        }
+
+        .btn-orange {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.28);
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            background: linear-gradient(135deg, #fff8f3 0%, #ffedd5 100%);
+            padding: 60px 6% 80px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 1px solid #fed7aa;
+            color: var(--orange-main);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero-badge img {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--dark-slate);
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: -0.8px;
+        }
+
+        .hero h1 span {
+            color: var(--orange-main);
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--text-main);
+            margin-bottom: 28px;
+            max-width: 560px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .btn-orange {
+            padding: 15px 30px;
+            font-size: 16px;
+        }
+
+        .hero-cta .btn-secondary {
+            padding: 15px 28px;
+            font-size: 16px;
+            background: var(--white);
+            color: var(--dark-slate);
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .hero-cta .btn-secondary:hover {
+            border-color: var(--orange-main);
+            color: var(--orange-main);
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(255, 107, 0, 0.2);
+            border: 4px solid var(--white);
+            display: block;
+            background: #ffedd5;
+            object-fit: cover;
+        }
+
+        /* ================= FAIDA ZA HARAKA ================= */
+        .benefits-bar {
+            max-width: 1150px;
+            margin: -35px auto 40px;
+            padding: 0 6%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .benefits-grid {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f3f4f6;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 18px;
+            text-align: center;
+        }
+
+        .benefit-item {
+            padding: 8px;
+        }
+
+        .benefit-item .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .benefit-item h4 {
+            font-size: 14px;
+            color: var(--dark-slate);
+            font-weight: 700;
+        }
+
+        /* ================= GENERAL SECTIONS ================= */
+        .section {
+            padding: 75px 6%;
+        }
+
+        .bg-gray {
+            background: var(--bg-gray);
+        }
+
+        .bg-orange-tint {
+            background: var(--orange-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 50px;
+        }
+
+        .section-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--dark-slate);
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 span {
+            color: var(--orange-main);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* ================= MFANO RAHISI (DUKA LA VIATU) ================= */
+        .example-box {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid #fed7aa;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.08);
+        }
+
+        .example-text h3 {
+            font-size: 24px;
+            color: var(--dark-slate);
+            margin-bottom: 14px;
+        }
+
+        .example-text p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .example-list {
+            list-style: none;
+        }
+
+        .example-list li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            font-weight: 500;
+            color: var(--dark-slate);
+        }
+
+        .example-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--orange-main);
+            font-weight: bold;
+        }
+
+        .shoe-dashboard-card {
+            background: var(--dark-slate);
+            color: var(--white);
+            padding: 28px;
+            border-radius: 16px;
+        }
+
+        .shoe-dashboard-card h4 {
+            color: #fb923c;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #374151;
+            font-size: 15px;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-row strong {
+            color: #34d399;
+        }
+
+        .metric-row strong.warn {
+            color: #fbbf24;
+        }
+
+        /* ================= MODULES 13 GRID ================= */
+        .modules-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 22px;
+        }
+
+        .module-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            margin-bottom: 18px;
+        }
+
+        .example-list {
+            list-style: none;
+        }
+
+        .example-list li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            font-weight: 500;
+            color: var(--dark-slate);
+        }
+
+        .example-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--orange-main);
+            font-weight: bold;
+        }
+
+        .shoe-dashboard-card {
+            background: var(--dark-slate);
+            color: var(--white);
+            padding: 28px;
+            border-radius: 16px;
+        }
+
+        .shoe-dashboard-card h4 {
+            color: #fb923c;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #374151;
+            font-size: 15px;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-row strong {
+            color: #34d399;
+        }
+
+        .metric-row strong.warn {
+            color: #fbbf24;
+        }
+
+        /* ================= MODULES 13 GRID ================= */
+        .modules-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 22px;
+        }
+
+        .module-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--orange-main);
+            box-shadow: 0 12px 24px rgba(255, 107, 0, 0.12);
+        }
+
+        .module-num {
+            display: inline-block;
+            background: var(--orange-light);
+            color: var(--orange-main);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 5px 11px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .module-card h4 {
+            font-size: 17px;
+            color: var(--dark-slate);
+            margin-bottom: 8px;
+        }
+
+        .module-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ================= USER JOURNEYS ================= */
+        .journey-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .journey-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 16px;
+            border-top: 5px solid var(--orange-main);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .journey-card h3 {
+            font-size: 21px;
+            color: var(--dark-slate);
+            margin-bottom: 18px;
+        }
+
+        .journey-card ol {
+            padding-left: 20px;
+            color: var(--text-main);
+        }
+
+        .journey-card li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        /* ================= TARGET SEGMENTS ================= */
+        .segments-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .segment-card {
+            background: var(--dark-slate);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 14px;
+            border-bottom: 4px solid var(--orange-main);
+        }
+
+        .segment-card h4 {
+            color: #fb923c;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .segment-card p {
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        /* ================= VISION & CTA BANNER ================= */
+        .cta-banner {
+            background: linear-gradient(135deg, #ff6b00 0%, #e04f00 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 75px 6%;
+        }
+
+        .cta-banner h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .cta-banner p {
+            font-size: 18px;
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #fff7ed;
+        }
+
+        .btn-dark {
+            background: var(--dark-slate);
+            color: var(--white);
+            padding: 15px 34px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-dark:hover {
+            background: #000000;
+            transform: scale(1.03);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: var(--dark-slate);
+            color: #9ca3af;
+            padding: 55px 6% 30px;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: 0 auto 35px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 14px;
+            font-size: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #9ca3af;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a:hover {
+            color: var(--orange-main);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #374151;
+            padding-top: 25px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto 28px;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .example-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 34px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+    <img src="/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.33.11.jpeg" alt="B" style="height: 40px; width: 40px; border-radius: 8px; object-fit: cover;">
+    <div>BIZ<span>FASTA</span>™</div>
+</a>
+
+        <nav>
+            <a href="#mfano">Inavyofanya Kazi</a>
+            <a href="#modules">Modules 13</a>
+            <a href="#safari">Jinsi ya Kuanza</a>
+            <a href="#biashara">Biashara</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="#login" class="btn-outline">Ingia (Login)</a>
+            <a href="#register" class="btn-orange">Anza Bure</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <img src="logo-icon.png" alt="Icon" onerror="this.style.display='none'">
+                Manage • Grow • Trade Faster
+            </div>
+            <h1>Endesha na Kuza Biashara Yako Kwa <span>Urahisi Zaidi</span></h1>
+            <p>
+                Badala ya kutumia madaftari mengi kuandika mauzo, bidhaa, wateja na matumizi, tumia <strong>BizFasta</strong> kwenye simu au kompyuta. Sehemu moja ya kusimamia, kuendesha na kukuza biashara yako.
+            </p>
+            <div class="hero-cta">
+                <a href="#register" class="btn-orange">Fungua Akaunti Bure &gt;</a>
+                <a href="#modules" class="btn-secondary">Gundua Modules Zote</a>
+            </div>
+        </div>
+
+        <div class="hero-image-box">
+            <img src="/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.56.49.jpeg" alt="BizFasta Shop Smart Grow Bigger">
+        </div>
+    </section>
+
+    <div class="benefits-bar">
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <span class="icon">🏪</span>
+                <h4>Kusimamia Biashara</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">📦</span>
+                <h4>Kujua Bidhaa (Stock)</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">💰</span>
+                <h4>Mauzo na Matumizi</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">👥</span>
+                <h4>Wateja na Wafanyakazi</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">📊</span>
+                <h4>Ukuaji wa Biashara</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">🌍</span>
+                <h4>Masoko ya Kidijitali</h4>
+            </div>
+        </div>
+    </div>
+
+    <section id="mfano" class="section">
+        <div class="section-header">
+            <h2>Mfano Rahisi: <span>Una Duka la Viatu</span></h2>
+            <p>Ona jinsi BizFasta inavyokupa majibu ya papo hapo bila kupiga hesabu za kichwani au kupekua madaftari.</p>
+        </div>
+
+        <div class="example-box">
+            <div class="example-text">
+                <h3>Kila Taarifa ya Duka Lako Kiganjani</h3>
+                <p>Iwe una duka la viatu, nguo, mgahawa au saluni, BizFasta inakupa uwezo wa kujua:</p>
+                <ul class="example-list">
+                    <li>Una viatu vingapi vilivyobaki dukani kwa sasa.</li>
+                    <li>Umeuza viatu vingapi siku ya leo.</li>
+box">
+            <img src="hero-banner.jpg" alt="BizFasta Shop Smart Grow Bigger">
+        </div>
+    </section>
+
+    <div class="benefits-bar">
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <span class="icon">🏪</span>
+                <h4>Kusimamia Biashara</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">📦</span>
+                <h4>Kujua Bidhaa (Stock)</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">💰</span>
+                <h4>Mauzo na Matumizi</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">👥</span>
+                <h4>Wateja na Wafanyakazi</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">📊</span>
+                <h4>Ukuaji wa Biashara</h4>
+            </div>
+            <div class="benefit-item">
+                <span class="icon">🌍</span>
+                <h4>Masoko ya Kidijitali</h4>
+            </div>
+        </div>
+    </div>
+
+    <section id="mfano" class="section">
+        <div class="section-header">
+            <h2>Mfano Rahisi: <span>Una Duka la Viatu</span></h2>
+            <p>Ona jinsi BizFasta inavyokupa majibu ya papo hapo bila kupiga hesabu za kichwani au kupekua madaftari.</p>
+        </div>
+
+        <div class="example-box">
+            <div class="example-text">
+                <h3>Kila Taarifa ya Duka Lako Kiganjani</h3>
+                <p>Iwe una duka la viatu, nguo, mgahawa au saluni, BizFasta inakupa uwezo wa kujua:</p>
+                <ul class="example-list">
+                    <li>Una viatu vingapi vilivyobaki dukani kwa sasa.</li>
+                    <li>Umeuza viatu vingapi siku ya leo.</li>
+                    <li>Umepata pesa kiasi gani na matumizi ni kiasi gani.</li>
+                    <li>Ni bidhaa zipi zimeisha na zinahitaji kuagizwa.</li>
+                    <li>Mwenendo mzima wa biashara yako kama inakua.</li>
+                </ul>
+            </div>
+
+            <div class="shoe-dashboard-card">
+                <h4>📊 Muhtasari wa Leo — Duka la Viatu</h4>
+                <div class="metric-row">
+                    <span>Viatu Vilivyopo Dukani:</span>
+                    <strong>Jozi 340</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Viatu Vilivyouzwa Leo:</span>
+                    <strong>Jozi 18</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Mapato ya Leo:</span>
+                    <strong>TZS 810,000</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Bidhaa Zilizokaribia Kuisha:</span>
+                    <strong class="warn">Airforce Size 42 (Zimebaki 2)</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Hali ya Ukuaji:</span>
+                    <strong>+22% Wiki Hii 📈</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules" class="section bg-gray">
+        <div class="section-header">
+            <h2>Product Architecture: <span>Modules 13</span></h2>
+            <p>One business, one control center. Washa modules kulingana na mahitaji na ukubwa wa biashara yako.</p>
+        <div class="modules-grid">
+            <div class="module-card">
+                <span class="module-num">5.1</span>
+                <h4>Home Dashboard</h4>
+                <p>Muhtasari wa mauzo, miamala ya siku, mapato, matumizi, stock alerts na bidhaa zinazouzwa zaidi.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.2</span>
+                <h4>Sales Management</h4>
+                <p>Kurekodi mauzo, kutengeneza invoices na receipts, discounts, returns na kufuatilia malipo.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.3</span>
+                <h4>Inventory Management</h4>
+                <p>Kuongeza bidhaa, picha, purchase & selling prices, stock movement, low-stock alerts na barcode.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.4</span>
+                <h4>Finance & Accounting</h4>
+                <p>Kurekodi mapato, matumizi, madeni, ripoti za P&L estimates na audit trail ya mabadiliko ya fedha.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.5</span>
+                <h4>Customer CRM</h4>
+                <p>Kuhifadhi taarifa za wateja kwa usalama, historia ya manunuzi, customer groups na matangazo.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.6</span>
+                <h4>Employee Management</h4>
+                <p>Kuongeza wafanyakazi, role-based permissions, kufuatilia shughuli zao na kudhibiti access.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.7</span>
+                <h4>Supplier Management</h4>
+                <p>Kuhifadhi suppliers, kurekodi manunuzi, purchase orders na kufuatilia madeni ya wasambazaji.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.8</span>
+                <h4>Online Store</h4>
+                <p>Ukurasa wa kidijitali wenye logo, bidhaa, bei, picha na eneo. Mteja anaangalia bidhaa bila akaunti.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.9</span>
+                <h4>Order Management</h4>
+                <p>Kupokea na kuthibitisha oda, kusimamia order status, kurekodi malipo na kutuma taarifa kwa mteja.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.10</span>
+                <h4>Marketing & Communication</h4>
+                <p>Product links, kushiriki bidhaa kwenye social platforms na kampeni kupitia official APIs.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.11</span>
+                <h4>Analytics & Reports</h4>
+                <p>Sales na revenue trends, expenses, stock performance na viashiria vya ukuaji wa biashara.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.12</span>
+                <h4>AI Business Assistant</h4>
+                <p>Kufupisha hali ya biashara, kuchambua mwenendo wa mauzo na kutoa tahadhari za stock kiakili.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.13</span>
+                <h4>Subscription & Settings</h4>
+                <p>Kusimamia plan, billing, sarafu, kodi (tax preferences), notifications na watumiaji wa biashara.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="safari" class="section bg-orange-tint">
+        <div class="section-header">
+            <h2>Rahisi Kwa <span>Mfanyabiashara na Mteja</span></h2>
+            <p>Mfumo umejengwa kuondoa vikwazo kwa pande zote mbili.</p>
+        <div class="journey-grid">
+            <div class="journey-card">
+                <h3>🏢 Kwa Mmiliki wa Biashara</h3>
+                <ol>
+                    <li>Fungua akaunti ya BizFasta na uthibitishe taarifa zako.</li>
+                    <li>Unda <strong>Business Workspace</strong> na uchague aina ya biashara.</li>
+                    <li>Weka taarifa za biashara, bidhaa au huduma zako.</li>
+                    <li>Ongeza wafanyakazi na uwapangie ruhusa (permissions).</li>
+                    <li>Anza kutumia dashboard na kurekodi mauzo mara moja.</li>
+                </ol>
+            <div class="journey-card">
+                <h3>🛍️ Kwa Mteja wa Biashara Yako</h3>
+                <ol>
+                    <li>Anapokea <strong>Store Link</strong> au link ya bidhaa husika.</li>
+                    <li>Anaangalia bidhaa, bei, picha na maelezo bila kufungua akaunti.</li>
+                    <li>Anachagua bidhaa anazohitaji na kuweka oda au kuwasiliana nawe.</li>
+                    <li>Anapokea uthibitisho wa oda na taarifa za malipo kwa haraka.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section id="biashara" class="section">
+        <div class="section-header">
+            <h2>Soko Lengwa na <span>Aina za Biashara</span></h2>
+            <p>Tunaanza Tanzania na kupanuka Afrika Mashariki na Duniani kote.</p>
+        <div class="segments-grid">
+            <div class="segment-card">
+                <h4>Retail</h4>
+                <p>Maduka ya rejareja na jumla, supermarkets, mini-markets na maduka ya vifaa vya nyumbani.</p>
+            </div>
+            <div class="segment-card">
+                <h4>Food & Hospitality</h4>
+                <p>Migahawa, mama lishe, cafeterias, fast-food businesses na bakeries.</p>
+            </div>
+            <div class="segment-card">
+                <h4>Fashion</h4>
+                <p>Maduka ya nguo, viatu, accessories na bidhaa za urembo (beauty products).</p>
+            </div>
+            <div class="segment-card">
+                <h4>Services</h4>
+                <p>Salons, barbershops, repair shops, cleaning na huduma za kitaalamu.</p>
+            </div>
+            <div class="segment-card">
+                <h4>Suppliers & Distributors</h4>
+                <p>Wholesalers, wasambazaji wa bidhaa, pembejeo za kilimo na viwanda.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="cta-banner">
+        <h2>🌍 Ndoto ya BizFasta</h2>
+        <p>
+            "Kuwa jukwaa moja linaloweza kusaidia biashara ndogo na kubwa duniani kote kukua, kufanya kazi kwa urahisi na kufanikiwa." — <strong>Run Your Business Smarter.</strong>
+        </p>
+        <a href="#" class="btn-dark">Anza Kutumia BizFasta Bure Leo</a>
+    </section>
+
+    <footer>
+    <!-- ================= MODULES 13 ================= -->
+    <section id="modules" class="section bg-gray">
+        <div class="section-header">
+            <h2>Product Architecture: <span>Modules 13</span></h2>
+            <p>One business, one control center. Washa modules kulingana na mahitaji na ukubwa wa biashara yako.</p>
+        </div>
+
+        <div class="modules-grid">
+            <div class="module-card">
+                <span class="module-num">5.1</span>
+                <h4>Home Dashboard</h4>
+                <p>Muhtasari wa mauzo, miamala ya siku, mapato, matumizi, stock alerts na bidhaa zinazouzwa zaidi.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.2</span>
+                <h4>Sales Management</h4>
+                <p>Kurekodi mauzo, kutengeneza invoices na receipts, discounts, returns na kufuatilia malipo.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.3</span>
+                <h4>Inventory Management</h4>
+                <p>Kuongeza bidhaa, picha, purchase & selling prices, stock movement, low-stock alerts na barcode.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.4</span>
+                <h4>Finance & Accounting</h4>
+                <p>Kurekodi mapato, matumizi, madeni, ripoti za P&L estimates na audit trail ya mabadiliko ya fedha.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.5</span>
+                <h4>Customer CRM</h4>
+                <p>Kuhifadhi taarifa za wateja kwa usalama, historia ya manunuzi, customer groups na matangazo.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.6</span>
+                <h4>Employee Management</h4>
+                <p>Kuongeza wafanyakazi, role-based permissions, kufuatilia shughuli zao na kudhibiti access.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.7</span>
+                <h4>Supplier Management</h4>
+                <p>Kuhifadhi suppliers, kurekodi manunuzi, purchase orders na kufuatilia madeni ya wasambazaji.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.8</span>
+                <h4>Online Store</h4>
+                <p>Ukurasa wa kidijitali wenye logo, bidhaa, bei, picha na eneo. Mteja anaangalia bidhaa bila akaunti.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.9</span>
+                <h4>Order Management</h4>
+                <p>Kupokea na kuthibitisha oda, kusimamia order status, kurekodi malipo na kutuma taarifa kwa mteja.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.10</span>
+                <h4>Marketing & Communication</h4>
+                <p>Product links, kushiriki bidhaa kwenye social platforms na kampeni kupitia official APIs.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.11</span>
+                <h4>Analytics & Reports</h4>
+                <p>Sales na revenue trends, expenses, stock performance na viashiria vya ukuaji wa biashara.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.12</span>
+                <h4>AI Business Assistant</h4>
+                <p>Kufupisha hali ya biashara, kuchambua mwenendo wa mauzo na kutoa tahadhari za stock kiakili.</p>
+            </div>
+            <div class="module-card">
+                <span class="module-num">5.13</span>
+                <h4>Subscription & Settings</h4>
+                <p>Kusimamia plan, billing, sarafu, kodi (tax preferences), notifications na watumiaji wa biashara.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= USER JOURNEYS ================= -->
+    <section id="safari" class="section bg-orange-tint">
+        <div class="section-header">
+            <h2>Rahisi Kwa <span>Mfanyabiashara na Mteja</span></h2>
+            <p>Mfumo umejengwa kuondoa vikwazo kwa pande zote mbili.</p>
+        </div>
+
+        <div class="journey-grid">
+            <div class="journey-card">
+                <h3>🏢 Kwa Mmiliki wa Biashara</h3>
+                <ol>
+                    <li>Fungua akaunti ya BizFasta na uthibitishe taarifa zako.</li>
+                    <li>Unda <strong>Business Workspace</strong> na uchague aina ya biashara.</li>
+                    <li>Weka taarifa za biashara, bidhaa au huduma zako.</li>
+                    <li>Ongeza wafanyakazi na uwapangie ruhusa (permissions).</li>
+                    <li>Anza kutumia dashboard na kurekodi mauzo mara moja.</li>
+                </ol>
+            </div>
+
+            <div class="journey-card">
+                <h3>🛍️ Kwa Mteja wa Biashara Yako</h3>
+                <ol>
+                    <li>Anapokea <strong>Store Link</strong> au link ya bidhaa husika.</li>
+                    <li>Anaangalia bidhaa, bei, picha na maelezo bila kufungua akaunti.</li>
+                    <li>Anachagua bidhaa anazohitaji na kuweka oda au kuwasiliana nawe.</li>
+                    <li>Anapokea uthibitisho wa oda na taarifa za malipo kwa haraka.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TARGET SEGMENTS ================= -->
+    <section id="biashara" class="section">
+        <div class="section-header">
+            <h2>Soko Lengwa na <span>Aina za Biashara</span></h2>
+            <p>Tunaanza Tanzania na kupanuka Afrika Mashariki na Duniani kote.</p>
+        </div>
+
+        <div class="segments-grid">
+            <div class="segment-card">
+                <h4>Retail</h4>
+                <p>Maduka ya rejareja na jumla, supermarkets, mini-markets na maduka ya vifaa vya nyumbani.</p>
+            </div>
+            <div class="segment-card">
+                <h4>Food & Hospitality</h4>
+                <p>Migahawa, mama lishe, cafeterias, fast-food businesses na bakeries.</p>
+            </div>
+            <div class="segment-card">
+                <h4>Fashion</h4>
+                <p>Maduka ya nguo, viatu, accessories na bidhaa za urembo (beauty products).</p>
+            </div>
+            <div class="segment-card">
+                <h4>Services</h4>
+                <p>Salons, barbershops, repair shops, cleaning na huduma za kitaalamu.</p>
+            </div>
+            <div class="segment-card">
+                <h4>Suppliers & Distributors</h4>
+                <p>Wholesalers, wasambazaji wa bidhaa, pembejeo za kilimo na viwanda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= VISION & CTA BANNER ================= -->
+    <section id="register" class="cta-banner">
+        <h2>🌍 Ndoto ya BizFasta</h2>
+        <p>
+            "Kuwa jukwaa moja linaloweza kusaidia biashara ndogo na kubwa duniani kote kukua, kufanya kazi kwa urahisi na kufanikiwa." — <strong>Run Your Business Smarter.</strong>
+        </p>
+        <a href="#" class="btn-dark">Anza Kutumia BizFasta Bure Leo</a>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>BIZFASTA</h4>
+                <p>Bidhaa ya kidijitali kutoka <strong>INVERT TECHNOLOGIES</strong>. Manage. Grow. Trade Faster.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Mfumo</h4>
+                <a href="#modules">Sales & Inventory</a>
+                <a href="#modules">Online Store & Orders</a>
+                <a href="#modules">Finance & Accounting</a>
+                <a href="#modules">AI Business Assistant</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kampuni</h4>
+                <a href="#mfano">Kuhusu BizFasta</a>
+                <a href="#biashara">Soko Lengwa</a>
+                <a href="#">Sera ya Faragha</a>
+                <a href="#">Vigezo na Masharti</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Mawasiliano</h4>
+                <a href="#">Dar es Salaam, Tanzania</a>
+                <a href="mailto:info@bizfasta.co.tz">info@bizfasta.co.tz</a>
+                <a href="tel:+255678070984">+255 678 070 984</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 BIZFASTA — A Product of <strong>INVERT TECHNOLOGIES</strong>. Haki zote zimehifadhiwa.
+        </div>
+    </footer>
+
+</body>
+
+</html>

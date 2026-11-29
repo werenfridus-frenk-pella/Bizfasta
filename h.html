@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ingia au Jisajili — BizFasta™</title>
+<header>
+        <a href="bizfasta.html" class="logo-link">
+    <img src="/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.33.11.jpeg" alt="B" style="height: 40px; width: 40px; border-radius: 8px; object-fit: cover;">
+    <div style="color:black;">BIZ<span>FASTA</span>™</div>
+</a>
+</header>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ====== HAPA NDIPO INAPOKAA ====== */
+        body {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 244, 235, 0.78)), url('/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.13.59.jpeg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        /* ================================= */
+
+    </style>
+</head>
+
+    <style>
+
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --xmas-red: #dc2626;
+            --xmas-green: #15803d;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #ffffff;
+            /* LOGO YAKO KAMA BACKGROUND YA UKURASA MZIMA */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 244, 235, 0.78)), url('logo-full.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ================= BANGO LA KRISMASI ================= */
+        .xmas-ribbon {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, var(--xmas-red), var(--orange), var(--xmas-green), var(--xmas-red));
+            background-size: 300% 100%;
+            animation: ribbonShift 7s ease infinite;
+            color: var(--white);
+            text-align: center;
+            padding: 10px 15px;
+            font-weight: 700;
+            font-size: 14px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes ribbonShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ================= MAUA YANAYOTOKEA NA KUPOTEA ================= */
+        .xmas-decor-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .xmas-flower {
+            position: absolute;
+            opacity: 0;
+            animation: popFade 4s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes popFade {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(0deg);
+            }
+            25% {
+                opacity: 1;
+                transform: scale(1.2) rotate(20deg);
+            }
+            75% {
+                opacity: 1;
+                transform: scale(1) rotate(-15deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.2) rotate(40deg);
+            }
+        }
+
+        /* ================= KADI YA LOGIN / REGISTER JUU YAKE ================= */
+        .auth-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(10px);
+            max-width: 430px;
+            width: 100%;
+            border-radius: 22px;
+            padding: 32px 28px;
+            margin-top: 40px;
+            box-shadow: 0 20px 50px rgba(17, 24, 39, 0.22);
+            border: 2px solid rgba(255, 107, 0, 0.4);
+            border-top: 6px solid var(--orange);
+        }
+
+        .card-title {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .card-title h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .card-title h2 span {
+            color: var(--orange);
+        }
+
+        .card-title p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ================= TABS ================= */
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f3f4f6;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--orange);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: var(--orange-dark);
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: var(--orange);
+        }
+        body {
+    min-height: 100vh;
+    background-image: url('/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.56.49 (1).jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+    </style>
+</head>
+
+<body>
+    
+
+
+    <!-- BANGO LA KRISMASI -->
+    <div class="xmas-ribbon">
+        🎄✨ HERI YA KRISMASI NA MWAKA MPYA! Simamia Biashara Yako Kisasa na BizFasta™ 🎁🌟
+    </div>
+
+    <!-- MAUA YANAYOTOKEA NA KUPOTEA KWENYE BACKGROUND -->
+    <div class="xmas-decor-layer" id="xmas-layer"></div>
+
+    <!-- FOMU YA LOGIN / REGISTER JUU YA BACKGROUND -->
+    <div class="auth-card">
+        <div class="card-title">
+            <h2>BIZ<span>FASTA</span>™</h2>
+            <p>Ingia au fungua akaunti yako ya biashara</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Ingia (Login)</button>
+            <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Jisajili (Register)</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="form-section active" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <label>Namba ya Simu au Barua Pepe</label>
+                <input type="text" required placeholder="mf. 0712 345 678">
+            </div>
+            <div class="input-group">
+                <label>Nywila (Password)</label>
+                <input type="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-submit">Ingia Kwenye Biashara &rarr;</button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="form-register" class="form-section" onsubmit="handleRegister(event)">
+            <div class="input-group">
+                <label>Jina la Biashara</label>
+                <input type="text" id="reg-biz" required placeholder="mf. Kibo Shoes Store">
+            </div>
+            <div class="input-group">
+                <label>Aina ya Biashara</label>
+                <select id="reg-type">
+                    <option value="Retail">Retail (Duka la Viatu / Rejareja)</option>
+                    <option value="Food & Hospitality">Food & Hospitality (Mgahawa / Mama Lishe)</option>
+                    <option value="Fashion">Fashion (Nguo & Urembo)</option>
+                    <option value="Services">Services (Saluni / Huduma)</option>
+                    <option value="Suppliers">Suppliers & Distributors</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Namba ya Simu</label>
+                <input type="tel" required placeholder="+255 7XX XXX XXX">
+            </div>
+            <div class="input-group">
+                <label>Nywila (Password)</label>
+                <input type="password" required placeholder="Tengeneza neno la siri">
+            </div>
+            <button type="submit" class="btn-submit">🎄 Fungua Akaunti Bure &rarr;</button>
+        </form>
+
+        <a href="bizfasta.html" class="back-home">&larr; Rudi Nyumbani</a>
+    </div>
+
+        <script>
+        const layer = document.getElementById('xmas-layer');
+        const icons = ['🌺', '🎄', '❄️', '✨', '🌸', '🎁', '⭐', '🔔'];
+
+        function spawnFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'xmas-flower';
+            flower.innerText = icons[Math.floor(Math.random() * icons.length)];
+            flower.style.left = (2 + Math.random() * 94) + '%';
+            flower.style.top = (8 + Math.random() * 88) + '%';
+            flower.style.fontSize = (24 + Math.random() * 20) + 'px';
+
+            const duration = 2.5 + Math.random() * 2.5;
+            flower.style.animationDuration = duration + 's';
+
+            layer.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(spawnFlower, 400);
+        for (let i = 0; i < 12; i++) {
+            spawnFlower();
+        }
+
+        function switchTab(mode) {
+            document.getElementById('tab-login').classList.remove('active');
+            document.getElementById('tab-register').classList.remove('active');
+            document.getElementById('form-login').classList.remove('active');
+            document.getElementById('form-register').classList.remove('active');
+
+            document.getElementById('tab-' + mode).classList.add('active');
+            document.getElementById('form-' + mode).classList.add('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            window.location.href = 'biashara.html';
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const bizName = document.getElementById('reg-biz').value.trim();
+            localStorage.setItem('bf_biz_name', bizName);
+            alert('Hongera! Workspace ya "' + bizName + '" imeundwa.');
+            window.location.href = 'biashara.html';
+        }
+    </script>
+
+</body>
+</html>

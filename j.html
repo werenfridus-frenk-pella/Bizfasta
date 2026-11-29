@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasambazaji (Suppliers) — BizFasta™</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <style>
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+            --green: #10b981;
+            --red: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-link img {
+            height: 38px;
+            width: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-link span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ================= PAGE BANNER ================= */
+        .page-banner {
+            background: linear-gradient(135deg, var(--dark) 0%, #1f2937 100%);
+            color: var(--white);
+            padding: 40px 5%;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .page-banner h1 {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .page-banner p {
+            color: #d1d5db;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 35px 5%;
+        }
+
+        /* ================= STATS CARDS ================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid var(--orange);
+        }
+
+        .stat-card small {
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: var(--dark);
+            margin: 4px 0;
+        }
+
+        /* ================= PANELS & FORMS ================= */
+        .panel {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .panel h3 {
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-dark);
+        }
+
+        .btn-pay {
+            background: var(--dark);
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--orange-light);
+            color: var(--dark);
+        }
+
+        .badge-ok {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-debt {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html">🏪 Biashara</a>
+            <a href="bidhaa.html">📦 Bidhaa</a>
+            <a href="mauzo.html">💰 Mauzo</a>
+            <a href="suppliers.html" class="active">🚚 Suppliers</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+            <a href="vifurushi.html">💳 Vifurushi</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <h1>🚚 Usimamizi wa Wasambazaji (Supplier Management)</h1>
+        <p>Hifadhi wasambazaji wa mizigo (wholesalers), manunuzi na madeni unayodaiwa.</p>
+    </section>
+
+    <div class="container">
+        <div class="stats-grid" id="sup-summary"></div>
+
+        <div class="panel">
+            <h3>+ Sajili Msambazaji Mpya / Manunuzi ya Mzigo</h3>
+            <div class="form-row">
+                <input type="text" id="sup-name" placeholder="Jina la Msambazaji (mf. Kariakoo Shoes Ltd)">
+                <input type="tel" id="sup-phone" placeholder="Namba ya Simu (07XX...)">
+                <input type="text" id="sup-item" placeholder="Mzigo Ulioagizwa (mf. Viatu Jozi 50)">
+                <input type="number" id="sup-debt" placeholder="Deni Unalodaiwa (TZS - 0 kama umelipa)">
+                <button class="btn-orange" onclick="addSupplier()">Hifadhi Supplier</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Orodha ya Wasambazaji na Madeni (Supplier Balances)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Msambazaji</th>
+                        <th>Mawasiliano</th>
+                        <th>Mzigo / Bidhaa</th>
+                        <th>Deni Linalodaiwa</th>
+                        <th>Hali</th>
+                        <th>Kitendo</th>
+                    </tr>
+                </thead>
+                <tbody id="sup-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let suppliers = JSON.parse(localStorage.getItem('bf_suppliers')) || [
+            { id: 1, name: "Kariakoo Shoes Wholesalers", phone: "0713 111 222", item: "Nike & Adidas (Jozi 40)", debt: 0 },
+            { id: 2, name: "Dar Import & Logistics Ltd", phone: "0784 333 444", item: "Viatu vya Ngozi (Jozi 20)", debt: 250000 }
+        ];
+
+        function renderSuppliers() {
+            localStorage.setItem('bf_suppliers', JSON.stringify(suppliers));
+
+            const totalDebt = suppliers.reduce((sum, s) => sum + s.debt, 0);
+            const activeCreditors = suppliers.filter(s => s.debt > 0).length;
+
+            document.getElementById('sup-summary').innerHTML = `
+                <div class="stat-card">
+                    <small>Jumla ya Wasambazaji</small>
+                    <h3>${suppliers.length}</h3>
+                    <span style="color: var(--green); font-size: 13px; font-weight: 600;">Waliosajiliwa</span>
+                </div>
+                <div class="stat-card">
+                    <small>Jumla ya Madeni ya Mizigo</small>
+                    <h3>TZS ${totalDebt.toLocaleString()}</h3>
+                    <span style="color: ${totalDebt > 0 ? 'var(--red)' : 'var(--green)'}; font-size: 13px; font-weight: 600;">
+                        ${activeCreditors} wanadai malipo
+                    </span>
+                </div>
+            `;
+
+            document.getElementById('sup-table').innerHTML = suppliers.map(s => `
+                <tr>
+                    <td><strong>${s.name}</strong></td>
+                    <td>${s.phone}</td>
+                    <td>${s.item}</td>
+                </thead>
+                <tbody id="sup-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let suppliers = JSON.parse(localStorage.getItem('bf_suppliers')) || [
+            { id: 1, name: "Kariakoo Shoes Wholesalers", phone: "0713 111 222", item: "Nike & Adidas (Jozi 40)", debt: 0 },
+            { id: 2, name: "Dar Import & Logistics Ltd", phone: "0784 333 444", item: "Viatu vya Ngozi (Jozi 20)", debt: 250000 }
+        ];
+
+        function renderSuppliers() {
+            localStorage.setItem('bf_suppliers', JSON.stringify(suppliers));
+
+            const totalDebt = suppliers.reduce((sum, s) => sum + s.debt, 0);
+            const activeCreditors = suppliers.filter(s => s.debt > 0).length;
+
+            document.getElementById('sup-summary').innerHTML = `
+                <div class="stat-card">
+                    <small>Jumla ya Wasambazaji</small>
+                    <h3>${suppliers.length}</h3>
+                    <span style="color: var(--green); font-size: 13px; font-weight: 600;">Waliosajiliwa</span>
+                </div>
+                <div class="stat-card">
+                    <small>Jumla ya Madeni ya Mizigo</small>
+                    <h3>TZS ${totalDebt.toLocaleString()}</h3>
+                    <span style="color: ${totalDebt > 0 ? 'var(--red)' : 'var(--green)'}; font-size: 13px; font-weight: 600;">
+                        ${activeCreditors} wanadai malipo
+                    </span>
+                </div>
+            `;
+
+            document.getElementById('sup-table').innerHTML = suppliers.map(s => `
+                <tr>
+                    <td><strong>${s.name}</strong></td>
+                    <td>${s.phone}</td>
+                    <td>${s.item}</td>
+                    <td><strong>TZS ${s.debt.toLocaleString()}</strong></td>
+                    <td>${s.debt > 0 ? '<span class="badge-debt">Anadai</span>' : '<span class="badge-ok">Amelipwa Yote</span>'}</td>
+                    <td>
+                        ${s.debt > 0 ? `<button class="btn-pay" onclick="paySupplier(${s.id})">Lipa Deni</button>` : '-'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function addSupplier() {
+            const name = document.getElementById('sup-name').value.trim();
+            const phone = document.getElementById('sup-phone').value.trim();
+            const item = document.getElementById('sup-item').value.trim() || "Mzigo wa Dukani";
+            const debt = parseInt(document.getElementById('sup-debt').value) || 0;
+
+            if (!name || !phone) {
+                alert("Tafadhali weka jina na namba ya simu ya msambazaji.");
+                return;
+            }
+
+            suppliers.unshift({ id: Date.now(), name, phone, item, debt });
+            document.getElementById('sup-name').value = "";
+            document.getElementById('sup-phone').value = "";
+            document.getElementById('sup-item').value = "";
+            document.getElementById('sup-debt').value = "";
+            renderSuppliers();
+        }
+
+        function paySupplier(id) {
+            const sup = suppliers.find(s => s.id === id);
+            if (!sup) return;
+            const amount = parseInt(prompt(`Weka kiasi unacholipa kwa ${sup.name} (Deni: TZS ${sup.debt.toLocaleString()}):`, sup.debt));
+            if (!isNaN(amount) && amount > 0) {
+                sup.debt = Math.max(0, sup.debt - amount);
+                renderSuppliers();
+                alert("Malipo yamerekodiwa!");
+            }
+        }
+
+        renderSuppliers();
+    </script>
+
+</body>
+</html>

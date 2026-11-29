@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurekodi Mauzo na Matumizi — BizFasta</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <style>
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-link img {
+            height: 38px;
+            width: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-link span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ================= PAGE BANNER ================= */
+        .page-banner {
+            background: var(--dark);
+            color: var(--white);
+            padding: 40px 5%;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .page-banner h1 {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .page-banner p {
+            color: #d1d5db;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 35px 5%;
+        }
+
+        /* ================= STATS CARDS ================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid var(--orange);
+        }
+
+        .stat-card small {
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: var(--dark);
+            margin: 4px 0;
+        }
+
+        /* ================= FORMS & PANELS ================= */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .panel h3 {
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--orange-light);
+            color: var(--dark);
+        }
+
+        .badge-ok {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-low {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ================= RECEIPT MODAL ================= */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.75);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-bg.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            max-width: 420px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 26px;
+            border-top: 6px solid var(--orange);
+        }
+
+        .receipt-paper {
+            background: #fffbeb;
+            border: 1px dashed #9ca3af;
+            padding: 18px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 14px 0;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #receipt-modal, #receipt-modal * { visibility: visible; }
+            #receipt-modal { position: absolute; left: 0; top: 0; background: white; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html">🏪 Biashara</a>
+            <a href="bidhaa.html">📦 Bidhaa</a>
+            <a href="mauzo.html" class="active">💰 Mauzo</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <h1>💰 Kurekodi Mauzo na Matumizi</h1>
+        <p>Jua umeuza viatu vingapi leo, umepata pesa kiasi gani na toa risiti ya mteja papo hapo.</p>
+    </section>
+
+    <div class="container">
+        <div class="stats-grid" id="sales-summary"></div>
+
+        <div class="grid-2">
+            <div class="panel">
+                <h3>🛒 Rekodi Mauzo Mapya (POS)</h3>
+                <div class="form-stack">
+                    <select id="sale-product"></select>
+                    <input type="number" id="sale-qty" value="1" min="1" placeholder="Idadi ya Jozi">
+                    <input type="text" id="sale-customer" placeholder="Jina la Mteja (mf. Amina J.)">
+                    <button class="btn-orange" onclick="recordSale()">Kamilisha Mauzo & Toa Risiti 🖨️</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>💸 Rekodi Matumizi ya Duka</h3>
+                <div class="form-stack">
+                    <input type="text" id="exp-desc" placeholder="Maelezo (mf. Umeme Luku, Usafiri)">
+                    <input type="number" id="exp-amount" placeholder="Kiasi (TZS)">
+                    <button class="btn-dark" onclick="recordExpense()">Hifadhi Matumizi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3 style="margin-bottom: 14px;">Historia ya Miamala ya Leo</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aina</th>
+                        <th>Maelezo</th>
+                        <th>Kiasi (TZS)</th>
+                        <th>Risiti</th>
+                    </tr>
+                </thead>
+                <tbody id="tx-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="receipt-modal">
+        <div class="modal-box">
+            <h3>🖨️ Risiti ya Malipo — BIZFASTA</h3>
+            <div class="receipt-paper" id="receipt-content"></div>
+            <div class="no-print" style="display: flex; gap: 10px;">
+                <button class="btn-orange" style="flex:1;" onclick="window.print()">Print / PDF</button>
+                    <select id="sale-product"></select>
+                    <input type="number" id="sale-qty" value="1" min="1" placeholder="Idadi ya Jozi">
+                    <input type="text" id="sale-customer" placeholder="Jina la Mteja (mf. Amina J.)">
+                    <button class="btn-orange" onclick="recordSale()">Kamilisha Mauzo & Toa Risiti 🖨️</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>💸 Rekodi Matumizi ya Duka</h3>
+                <div class="form-stack">
+                    <input type="text" id="exp-desc" placeholder="Maelezo (mf. Umeme Luku, Usafiri)">
+                    <input type="number" id="exp-amount" placeholder="Kiasi (TZS)">
+                    <button class="btn-dark" onclick="recordExpense()">Hifadhi Matumizi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3 style="margin-bottom: 14px;">Historia ya Miamala ya Leo</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aina</th>
+                        <th>Maelezo</th>
+                        <th>Kiasi (TZS)</th>
+                        <th>Risiti</th>
+                    </tr>
+                </thead>
+                <tbody id="tx-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="receipt-modal">
+        <div class="modal-box">
+            <h3>🖨️ Risiti ya Malipo — BIZFASTA</h3>
+            <div class="receipt-paper" id="receipt-content"></div>
+            <div class="no-print" style="display: flex; gap: 10px;">
+                <button class="btn-orange" style="flex:1;" onclick="window.print()">Print / PDF</button>
+                <button class="btn-dark" onclick="closeReceipt()">Funga</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let products = JSON.parse(localStorage.getItem('bf_products')) || [
+            { id: 1, name: "Nike Airforce 1 (White)", qty: 2, price: 45000, icon: "👟" },
+            { id: 2, name: "Adidas Ultraboost", qty: 18, price: 65000, icon: "👟" },
+            { id: 3, name: "Viatu vya Ngozi (Official)", qty: 12, price: 85000, icon: "👞" }
+        ];
+
+        let transactions = JSON.parse(localStorage.getItem('bf_transactions')) || [
+            { id: 101, type: "Mauzo", desc: "Nike Airforce 1 (Jozi 2) - Amina J.", qty: 2, amount: 90000, date: "Leo" },
+            { id: 102, type: "Matumizi", desc: "Luku na Usafi wa Duka", qty: 0, amount: 15000, date: "Leo" }
+        ];
+
+        function saveAll() {
+            localStorage.setItem('bf_products', JSON.stringify(products));
+            localStorage.setItem('bf_transactions', JSON.stringify(transactions));
+        }
+
+        function renderPage() {
+            saveAll();
+            const soldPairs = transactions.filter(t => t.type === "Mauzo").reduce((s, t) => s + (t.qty || 1), 0);
+            const totalIncome = transactions.filter(t => t.type === "Mauzo").reduce((s, t) => s + t.amount, 0);
+            const totalExpense = transactions.filter(t => t.type === "Matumizi").reduce((s, t) => s + t.amount, 0);
+            const profit = totalIncome - totalExpense;
+
+            document.getElementById('sales-summary').innerHTML = `
+                <div class="stat-card">
+                    <small>Umeuza Viatu Vingapi Leo?</small>
+                    <h3>Jozi ${soldPairs}</h3>
+                    <span style="color:#10b981; font-size:13px; font-weight:600;">Zimeuzika leo</span>
+                </div>
+                <div class="stat-card">
+                    <small>Umepata Pesa Kiasi Gani?</small>
+                    <h3>TZS ${totalIncome.toLocaleString()}</h3>
+                    <span style="color:#10b981; font-size:13px; font-weight:600;">Jumla ya mauzo</span>
+                </div>
+                <div class="stat-card">
+                    <small>Matumizi ya Leo</small>
+                    <h3>TZS ${totalExpense.toLocaleString()}</h3>
+                    <span style="color:#ef4444; font-size:13px; font-weight:600;">Gharama za uendeshaji</span>
+                </div>
+                <div class="stat-card">
+                    <small>Faida Iliyobaki</small>
+                    <h3>TZS ${profit.toLocaleString()}</h3>
+                    <span style="color:#10b981; font-size:13px; font-weight:600;">Mapato − Matumizi</span>
+                </div>
+            `;
+
+            document.getElementById('sale-product').innerHTML = products.map(p => `
+                <option value="${p.id}">${p.name} — TZS ${p.price.toLocaleString()} (Stock: ${p.qty})</option>
+            `).join('');
+
+            document.getElementById('tx-table').innerHTML = transactions.map(t => `
+                <tr>
+                    <td><span class="${t.type === 'Mauzo' ? 'badge-ok' : 'badge-low'}">${t.type}</span></td>
+                    <td>${t.desc}</td>
+                    <td><strong>TZS ${t.amount.toLocaleString()}</strong></td>
+                    <td>${t.type === 'Mauzo' ? `<button class="btn-dark" style="padding:5px 10px; font-size:12px" onclick="openReceipt(${t.id})">🖨️ Risiti</button>` : '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function recordSale() {
+            const id = parseInt(document.getElementById('sale-product').value);
+            const qty = parseInt(document.getElementById('sale-qty').value);
+            const cust = document.getElementById('sale-customer').value.trim() || "Mteja wa Dukani";
+            const item = products.find(p => p.id === id);
+
+            if (!item || qty <= 0 || item.qty < qty) {
+                alert("Samahani, stock haitoshi kwa idadi hiyo!");
+                return;
+            }
+
+            item.qty -= qty;
+            const total = item.price * qty;
+            const txId = Math.floor(1000 + Math.random() * 9000);
+
+            transactions.unshift({
+                id: txId,
+                type: "Mauzo",
+                desc: `${item.name} (Jozi ${qty}) - ${cust}`,
+                qty: qty,
+                amount: total,
+                date: new Date().toLocaleString()
+            });
+
+            document.getElementById('sale-customer').value = "";
+            renderPage();
+            openReceipt(txId);
+        }
+
+        function recordExpense() {
+            const desc = document.getElementById('exp-desc').value.trim();
+            const amount = parseInt(document.getElementById('exp-amount').value);
+            if (!desc || isNaN(amount)) {
+                alert("Tafadhali weka maelezo na kiasi cha matumizi.");
+                return;
+            }
+            transactions.unshift({ id: Date.now(), type: "Matumizi", desc, qty: 0, amount, date: "Leo" });
+            document.getElementById('exp-desc').value = "";
+            document.getElementById('exp-amount').value = "";
+            renderPage();
+        }
+
+        function openReceipt(txId) {
+            const tx = transactions.find(t => t.id === txId);
+            if (!tx) return;
+            document.getElementById('receipt-content').innerHTML = `
+                <div style="text-align:center; border-bottom:1px dashed #999; padding-bottom:8px; margin-bottom:10px;">
+                    <strong>BIZFASTA — KIBO SHOES STORE</strong><br>
+                    Kariakoo, Dar es Salaam<br>
+                    Risiti: #BF-${tx.id}
+                </div>
+                <p><strong>Maelezo:</strong> ${tx.desc}</p>
+                <p><strong>Tarehe:</strong> ${tx.date}</p>
+                <p style="font-size:15px; margin-top:8px;"><strong>JUMLA: TZS ${tx.amount.toLocaleString()}</strong></p>
+                <div style="text-align:center; margin-top:10px; font-size:12px;">Asante kwa kununua nasi!</div>
+            `;
+            document.getElementById('receipt-modal').classList.add('open');
+        }
+
+        function closeReceipt() {
+            document.getElementById('receipt-modal').classList.remove('open');
+        }
+
+        renderPage();
+    </script>
+
+</body>
+</html>

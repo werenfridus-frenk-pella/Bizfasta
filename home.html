@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="sw" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizFasta — Manage. Grow. Trade Faster. | INVERT TECHNOLOGIES</title>
+    <style>
+        :root {
+            --orange-main: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --bg-body: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-secondary: #111827;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --orange-light: #2a180d;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-body); color: var(--text-primary); line-height: 1.6; }
+
+        .top-bar { background: #111827; color: #e2e8f0; font-size: 12.5px; padding: 7px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .top-bar-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .control-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none; }
+        .control-btn:hover { background: var(--orange-main); border-color: var(--orange-main); }
+
+        header { background: var(--bg-card); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; padding: 12px 5%; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 900; color: var(--text-primary); }
+        .logo-icon { background: linear-gradient(135deg, #ff8500, #ff5500); color: white; width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; }
+        .logo span { color: var(--orange-main); }
+
+        nav { display: flex; align-items: center; gap: 16px; }
+        nav a { text-decoration: none; color: var(--text-primary); font-weight: 600; font-size: 13.5px; }
+        nav a:hover { color: var(--orange-main); }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .icon-btn { position: relative; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+        .badge-dot { position: absolute; top: -4px; right: -4px; background: #ef4444; color: white; font-size: 10px; font-weight: bold; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        .btn-orange { padding: 10px 18px; background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%); color: #fff; border: none; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25); }
+        .btn-orange:hover { transform: translateY(-1px); background: var(--orange-dark); }
+        .btn-outline { padding: 9px 15px; border: 1.5px solid var(--border-color); background: transparent; color: var(--text-primary); border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+        .btn-outline:hover { border-color: var(--orange-main); color: var(--orange-main); }
+
+        .hero { background: linear-gradient(135deg, var(--orange-light) 0%, var(--bg-body) 100%); padding: 45px 5% 65px; display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 35px; }
+        .hero-pill { display: inline-block; background: var(--bg-card); border: 1px solid #fed7aa; color: var(--orange-main); padding: 6px 14px; border-radius: 50px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px; }
+        .hero h1 { font-size: 40px; font-weight: 900; line-height: 1.15; margin-bottom: 14px; }
+        .hero h1 span { color: var(--orange-main); }
+        .hero p { font-size: 16px; color: var(--text-secondary); margin-bottom: 24px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-banner-wrap { border-radius: 18px; overflow: hidden; box-shadow: 0 20px 40px rgba(255, 107, 0, 0.22); border: 4px solid var(--bg-card); }
+        .hero-banner-wrap img { width: 100%; display: block; object-fit: cover; }
+
+        .benefits-wrap { max-width: 1200px; margin: -35px auto 25px; padding: 0 5%; position: relative; z-index: 10; }
+        .benefits-grid { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; box-shadow: var(--shadow); text-align: center; }
+        .benefit-card .emoji { font-size: 26px; display: block; margin-bottom: 5px; }
+        .benefit-card h4 { font-size: 13.5px; font-weight: 700; }
+
+        .section { padding: 65px 5%; }
+        .bg-alt { background: var(--bg-secondary); }
+        .section-title { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+        .section-title h2 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+        .section-title h2 span { color: var(--orange-main); }
+        .section-title p { color: var(--text-secondary); font-size: 15px; }
+
+        .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 20px; max-width: 1250px; margin: 0 auto; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+        .card:hover { border-color: var(--orange-main); transform: translateY(-3px); }
+
+        .example-card { max-width: 1100px; margin: 0 auto; background: var(--bg-card); border: 2px solid #fed7aa; border-radius: 18px; padding: 35px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; box-shadow: var(--shadow); }
+        .check-list { list-style: none; margin-top: 12px; }
+        .check-list li { padding: 8px 0; border-bottom: 1px dashed var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+        .check-list li::before { content: "✔"; color: var(--orange-main); font-weight: 900; }
+        .vision-box { background: linear-gradient(135deg, #111827, #1e293b); color: white; padding: 28px; border-radius: 14px; }
+        .vision-box h3 { color: var(--orange-main); margin-bottom: 10px; font-size: 22px; }
+        .module-num { font-size: 11.5px; font-weight: 800; color: var(--orange-main); background: var(--orange-light); padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 8px; }
+
+        .ai-box { max-width: 900px; margin: 0 auto; background: var(--bg-card); border: 2px solid var(--orange-main); border-radius: 18px; padding: 26px; box-shadow: var(--shadow); }
+        .ai-chat-window { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; height: 210px; overflow-y: auto; margin-bottom: 14px; font-size: 14px; }
+        .ai-msg { margin-bottom: 10px; padding: 10px 14px; border-radius: 10px; max-width: 85%; }
+        .ai-bot { background: var(--orange-light); border-left: 3px solid var(--orange-main); }
+        .ai-user { background: var(--orange-main); color: white; margin-left: auto; }
+        .ai-input-row { display: flex; gap: 10px; }
+        .ai-input-row input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+
+        .pay-methods { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+        .pay-badge { background: var(--bg-card); border: 1px solid var(--border-color); padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 440px; padding: 26px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.35); }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 14px; }
+
+        .drawer { position: fixed; top: 0; right: -360px; width: 340px; max-width: 90vw; height: 100vh; background: var(--bg-card); border-left: 1px solid var(--border-color); z-index: 2500; padding: 22px; transition: right 0.3s ease; overflow-y: auto; }
+        .drawer.open { right: 0; }
+rgin-left: auto; }
+        .ai-input-row { display: flex; gap: 10px; }
+        .ai-input-row input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+
+        .pay-methods { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+        .pay-badge { background: var(--bg-card); border: 1px solid var(--border-color); padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 440px; padding: 26px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.35); }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 14px; }
+
+        .drawer { position: fixed; top: 0; right: -360px; width: 340px; max-width: 90vw; height: 100vh; background: var(--bg-card); border-left: 1px solid var(--border-color); z-index: 2500; padding: 22px; transition: right 0.3s ease; overflow-y: auto; }
+        .drawer.open { right: 0; }
+        .whatsapp-float { position: fixed; bottom: 22px; right: 22px; background: #25D366; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); z-index: 1500; }
+
+        footer { background: #0f172a; color: #cbd5e1; padding: 45px 5% 25px; font-size: 13.5px; }
+        @media (max-width: 960px) { .hero, .example-card { grid-template-columns: 1fr; } nav { display: none; } }
+        /* Search Bar Styling */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 300px;
+    margin: 0 10px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 36px 8px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 50px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 13.5px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--orange-main);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.search-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.search-btn:hover {
+    color: var(--orange-main);
+}
+
+/* Search Results Dropdown */
+.search-results {
+    position: absolute;
+    top: 115%;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    max-height: 260px;
+    overflow-y: auto;
+    display: none;
+    z-index: 2000;
+}
+
+.search-result-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: var(--orange-light);
+    color: var(--orange-main);
+}
+
+@media (max-width: 900px) {
+    .search-container {
+        max-width: 180px;
+    }
+}
+/* Overlay ya kufifisha nyuma */
+.overlay-bg {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px); z-index: 2500; display: none;
+}
+.overlay-bg.active { display: block; }
+
+/* Side Drawers (Notifications & Alibaba-style Settings) */
+.side-drawer {
+    position: fixed; top: 0; right: -400px; width: 360px; max-width: 92vw; height: 100vh;
+    background: var(--bg-card); border-left: 1px solid var(--border-color);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.15); z-index: 3000;
+    display: flex; flex-direction: column; transition: right 0.3s ease;
+}
+.side-drawer.open { right: 0; }
+.drawer-header {
+    padding: 16px 20px; border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg-secondary);
+}
+.drawer-header h3 { font-size: 16px; font-weight: 800; }
+.close-btn {
+    background: none; border: none; font-size: 20px; color: var(--text-secondary);
+    cursor: pointer; padding: 2px 6px; border-radius: 6px;
+}
+.close-btn:hover { background: var(--border-color); color: var(--text-primary); }
+.drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+
+/* Notifications Styling */
+.notif-item {
+    padding: 12px; border: 1px solid var(--border-color); border-radius: 10px;
+    margin-bottom: 10px; background: var(--bg-body); cursor: pointer; position: relative;
+}
+.notif-item.unread { border-left: 4px solid var(--orange-main); background: var(--orange-light); }
+.notif-item h4 { font-size: 13.5px; margin-bottom: 3px; }
+.notif-item p { font-size: 12.5px; color: var(--text-secondary); }
+.notif-time { font-size: 11px; color: var(--orange-main); font-weight: 700; margin-top: 5px; display: block; }
+
+/* Alibaba-Style Settings Groups (Kama Mafaili/Sections) */
+.ali-setting-group {
+    border: 1px solid var(--border-color); border-radius: 12px;
+    margin-bottom: 14px; overflow: hidden; background: var(--bg-body);
+}
+.ali-group-title {
+    background: var(--bg-secondary); padding: 10px 14px; font-size: 12.5px;
+    font-weight: 800; color: var(--text-secondary); text-transform: uppercase;
+    letter-spacing: 0.5px; border-bottom: 1px solid var(--border-color);
+    display: flex; align-items: center; gap: 6px;
+}
+.ali-setting-row {
+    padding: 12px 14px; border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.ali-setting-row:last-child { border-bottom: none; }
+.ali-setting-row label { font-size: 13.5px; font-weight: 600; }
+.ali-select {
+    padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-color);
+    background: var(--bg-card); color: var(--text-primary); font-size: 13px; font-weight: 600;
+}
+
+/* Auth Modal (Ingia / Jisajili) */
+.modal-box {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95);
+    width: 420px; max-width: 92vw; background: var(--bg-card);
+    border: 1px solid var(--border-color); border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25); z-index: 3000;
+    display: none; overflow: hidden;
+}
+.modal-box.open { display: block; transform: translate(-50%, -50%) scale(1); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border-color); }
+.auth-tab {
+    padding: 14px; text-align: center; font-weight: 700; cursor: pointer;
+    background: var(--bg-secondary); color: var(--text-secondary); border: none; font-size: 14px;
+}
+.auth-tab.active {
+    background: var(--bg-card); color: var(--orange-main);
+    border-bottom: 3px solid var(--orange-main);
+}
+.auth-form { padding: 22px; display: none; }
+.auth-form.active { display: block; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.form-control {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-color);
+    border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-size: 14px;
+}
+.form-control:focus { outline: none; border-color: var(--orange-main); background: var(--bg-card); }
+    </style>
+    /* =========================================
+   6. ONYESHA AKAUNTI MTUMIAJI AKISHAINGIA
+   ========================================= */
+function checkLoggedInUser() {
+    const saved = JSON.parse(localStorage.getItem('bizfasta_user') || 'null');
+    const actionsDiv = document.querySelector('.header-actions');
+
+    if (saved && actionsDiv) {
+        actionsDiv.innerHTML = `
+            <button class="icon-btn" onclick="toggleDrawer('notifDrawer')" title="Notifications">🔔<span class="badge-dot">3</span></button>
+            <button class="icon-btn" onclick="toggleDrawer('settingsDrawer')" title="Settings">⚙️</button>
+            <a href="dashboard.html" class="btn-orange">📊 ${saved.biz}</a>
+            <button class="btn-outline" onclick="logoutUser()" title="Toka">Toka</button>
+        `;
+        
+
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>🌍 <strong>BizFasta</strong> — Manage. Grow. Trade Faster. | INVERT TECHNOLOGIES</div>
+        <div class="top-bar-controls">
+            <button class="control-btn" onclick="toggleLanguage()" id="langIndicator">🌐 English / Kiswahili</button>
+            <button class="control-btn" onclick="toggleTheme()">🌓 Theme</button>
+            <a href="https://wa.me." target="_blank" class="control-btn" style="background:#25D366; border:none;">💬 0623 599 652</a>
+        </div>
+    </div>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+    <img src="/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.33.11.jpeg" alt="B" style="height: 40px; width: 40px; border-radius: 8px; object-fit: cover;">
+    <div>BIZ<span>FASTA</span>™</div>
+</a>
+        <nav>
+            <a href="#faida" data-i18n="nav_how">Inavyofanya Kazi</a>
+            <a href="#modules" data-i18n="nav_modules">Modules 13</a>
+            <a href="#suppliers" data-i18n="nav_suppliers">Wasambazaji</a>
+            <a href="#ai-assistant" data-i18n="nav_ai">AI Assistant</a>
+            <a href="#payments" data-i18n="nav_payments">Malipo</a>
+            <a href="#leaders" data-i18n="nav_leaders">Partners & Leaders</a>
+        </nav>
+        <div class="search-container">
+    <input 
+        type="text" 
+        id="bizSearchInput" 
+        class="search-input" 
+        placeholder="Tafuta modules, huduma..." 
+        autocomplete="off"
+    >
+    <button type="button" id="bizClearBtn" class="search-btn" aria-label="Tafuta">🔍</button>
+    <div id="bizSearchResults" class="search-results"></div>
+</div>
+
+        <div class="header-actions">
+            <button class="icon-btn" onclick="toggleDrawer('notifDrawer')" title="Notifications">🔔<span class="badge-dot">3</span></button>
+            <button class="icon-btn" onclick="toggleDrawer('settingsDrawer')" title="Settings">⚙️</button>
+            <button class="btn-outline" onclick="openModal('authModal', 'login')" data-i18n="btn_login">Ingia</button>
+            <button class="btn-orange" onclick="openModal('authModal', 'signup')" data-i18n="btn_signup">Jisajili</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <div class="hero-pill">⚡ Manage • Grow • Trade Faster</div>
+            <h1 data-i18n="hero_title">Endesha na Kuza Biashara Yako Kwa <span>Urahisi Zaidi</span></h1>
+            <p data-i18n="hero_desc">BizFasta ni mfumo wa kidigitali unaosaidia watu kuendesha, kusimamia na kukuza biashara zao kwa urahisi kupitia simu au kompyuta. Simamia bidhaa, mauzo, matumizi, wateja, wasambazaji na wafanyakazi sehemu moja.</p>
+            <div class="hero-btns">
+                <button class="btn-orange" style="padding:14px 26px; font-size:15px;" onclick="openModal('authModal', 'signup')" data-i18n="cta_start">🚀 Anza Bure Sasa</button>
+                <a href="https://wa.me." target="_blank" class="btn-outline" style="padding:14px 22px; font-size:15px;">💬 Chat WhatsApp (0623599652)</a>
+            </div>
+        </div>
+        <div class="hero-banner-wrap">
+            <img src="/home/ggms/Downloads/WhatsApp Image 2026-11-27 at 23.56.49.jpeg" alt="BizFasta Shop Smart Grow Bigger" onerror="this.src='https://unsplash.com'">
+        </div>
+    </section>
+
+    <div class="benefits-wrap" id="faida">
+        <div class="benefits-grid">
+            <div class="benefit-card"><span class="emoji">🏪</span><h4 data-i18n="b1">Kusimamia Biashara</h4></div>
+            <div class="benefit-card"><span class="emoji">📦</span><h4 data-i18n="b2">Kujua Bidhaa (Stock)</h4></div>
+            <div class="benefit-card"><span class="emoji">💰</span><h4 data-i18n="b3">Mauzo na Matumizi</h4></div>
+            <div class="benefit-card"><span class="emoji">👥</span><h4 data-i18n="b4">Wateja & Wafanyakazi</h4></div>
+            <div class="benefit-card"><span class="emoji">📊</span><h4 data-i18n="b5">Ukuaji wa Biashara</h4></div>
+            <div class="benefit-card"><span class="emoji">🌍</span><h4 data-i18n="b6">Masoko Duniani</h4></div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="example-card">
+            <div>
+                <h3 style="font-size:23px; margin-bottom:8px;" data-i18n="ex_title">👟 Mfano Rahisi: Una Duka la Viatu</h3>
+                <p style="color:var(--text-secondary); font-size:14.5px;" data-i18n="ex_sub">Fikiria una duka, mgahawa, saluni au biashara ya nguo. Badala ya madaftari mengi, unatumia BizFasta kujua:</p>
+                <ul class="check-list">
+                    <li data-i18n="ex_1">Una viatu vingapi dukani kwa sasa.</li>
+                    <li data-i18n="ex_2">Umeuza viatu vingapi leo.</li>
+                    <li data-i18n="ex_3">Umepata pesa na faida kiasi gani.</li>
+                    <li data-i18n="ex_4">Ni bidhaa zipi zimeisha na zinahitaji kuagizwa.</li>
+                    <li data-i18n="ex_5">Biashara yako inaendeleaje kwa ujumla.</li>
+                </ul>
+            </div>
+            <div class="vision-box">
+                <h3 data-i18n="dream_title">🌍 Ndoto ya BizFasta</h3>
+                <p style="margin-bottom:14px; font-size:14.5px;" data-i18n="dream_desc">Kuwa jukwaa moja linaloweza kusaidia biashara ndogo na kubwa duniani kote kukua, kufanya kazi kwa urahisi na kufanikiwa.</p>
+                <p style="font-size:13.5px; color:#fed7aa; margin-bottom:18px;" data-i18n="dream_short"><strong>Kwa kifupi:</strong> BizFasta ni sehemu moja ya kusimamia, kuendesha na kukuza biashara yako.</p>
+                <a href="https://wa.me." target="_blank" class="btn-orange" data-i18n="btn_wa">💬 Wasiliana Nasi WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="modules">
+        <div class="section-title">
+            <h2 data-i18n="mod_title">Mfumo Mmoja, <span>Modules 13</span> Zenye Nguvu</h2>
+            <p data-i18n="mod_sub">Kila kitu kwenye Business Plan yako kimeunganishwa hapa. Bonyeza module yoyote kuomba maelezo WhatsApp.</p>
+        </div>
+        <div class="grid-auto">
+            <div class="card" onclick="sendWhatsApp('Module 5.1: Home Dashboard')"><span class="module-num">5.1</span><h4>Home Dashboard</h4><p data-i18n="m1" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Muhtasari wa mauzo, miamala ya siku, mapato, matumizi na stock alerts.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.2: Sales Management')"><span class="module-num">5.2</span><h4>Sales Management (POS)</h4><p data-i18n="m2" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Kurekodi mauzo, invoices, receipts, discounts, returns na historia ya malipo.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.3: Inventory Management')"><span class="module-num">5.3</span><h4>Inventory Management</h4><p data-i18n="m3" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Bidhaa, categories, picha, bei za kununua/kuuza, barcode support na low-stock alerts.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.4: Finance & Accounting')"><span class="module-num">5.4</span><h4>Finance & Accounting</h4><p data-i18n="m4" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Mapato, matumizi, madeni, profit-and-loss estimates na audit trail.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.5: CRM')"><span class="module-num">5.5</span><h4>Customer Management (CRM)</h4><p data-i18n="m5" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Taarifa za wateja, historia ya manunuzi, customer groups na matangazo.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.6: Employee Management')"><span class="module-num">5.6</span><h4>Employee Management</h4><p data-i18n="m6" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Wafanyakazi, role-based permissions, staff activity reports na kudhibiti access.</p></div>
+--text-secondary); margin-top:5px;">Kurekodi mauzo, invoices, receipts, discounts, returns na historia ya malipo.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.3: Inventory Management')"><span class="module-num">5.3</span><h4>Inventory Management</h4><p data-i18n="m3" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Bidhaa, categories, picha, bei za kununua/kuuza, barcode support na low-stock alerts.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.4: Finance & Accounting')"><span class="module-num">5.4</span><h4>Finance & Accounting</h4><p data-i18n="m4" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Mapato, matumizi, madeni, profit-and-loss estimates na audit trail.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.5: CRM')"><span class="module-num">5.5</span><h4>Customer Management (CRM)</h4><p data-i18n="m5" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Taarifa za wateja, historia ya manunuzi, customer groups na matangazo.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.6: Employee Management')"><span class="module-num">5.6</span><h4>Employee Management</h4><p data-i18n="m6" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Wafanyakazi, role-based permissions, staff activity reports na kudhibiti access.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.7: Supplier Management')"><span class="module-num">5.7</span><h4>Supplier Management</h4><p data-i18n="m7" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Kuhifadhi suppliers, purchase orders na kufuatilia supplier balances.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.8: Online Store')"><span class="module-num">5.8</span><h4>Online Store</h4><p data-i18n="m8" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Ukurasa wa kidijitali wa duka lako. Wateja wanaona bidhaa na kuagiza bila akaunti.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.9: Order Management')"><span class="module-num">5.9</span><h4>Order Management</h4><p data-i18n="m9" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Kupokea na kuthibitisha oda, kusimamia order status na malipo yaliyokamilika.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.10: Marketing & Communication')"><span class="module-num">5.10</span><h4>Marketing & Communication</h4><p data-i18n="m10" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Product links, kushiriki bidhaa social media na kampeni za wateja.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.11: Analytics & Reports')"><span class="module-num">5.11</span><h4>Analytics & Reports</h4><p data-i18n="m11" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Sales trends, expenses, stock performance na viashiria vya ukuaji.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.12: AI Business Assistant')"><span class="module-num">5.12</span><h4>AI Business Assistant</h4><p data-i18n="m12" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Akili Mnemba inayochambua mauzo, kutoa stock alerts na kufupisha ripoti.</p></div>
+            <div class="card" onclick="sendWhatsApp('Module 5.13: Subscription & Settings')"><span class="module-num">5.13</span><h4>Subscription & Settings</h4><p data-i18n="m13" style="font-size:13px; color:var(--text-secondary); margin-top:5px;">Kusimamia vifurushi, billing, sarafu, kodi na mipangilio ya biashara.</p></div>
+        </div>
+    </section>
+
+    <section class="section" id="biashara">
+        <div class="section-title">
+            <h2 data-i18n="seg_title">Inafaa Kwa <span>Aina Zote</span> za Biashara</h2>
+            <p data-i18n="seg_sub">Iwe una duka, mgahawa, saluni, au kampuni kubwa yenye matawi mengi.</p>
+        </div>
+        <div class="grid-auto">
+            <div class="card" style="text-align:center;"><h4>🏪 Retail</h4><p data-i18n="s1" style="font-size:13px; color:var(--text-secondary); margin-top:6px;">Maduka ya rejareja na jumla, supermarkets, mini-markets na vifaa vya nyumbani.</p></div>
+            <div class="card" style="text-align:center;"><h4>🍽️ Food & Hospitality</h4><p data-i18n="s2" style="font-size:13px; color:var(--text-secondary); margin-top:6px;">Migahawa, mama lishe, cafeterias, fast-food businesses na bakeries.</p></div>
+            <div class="card" style="text-align:center;"><h4>👗 Fashion & Beauty</h4><p data-i18n="s3" style="font-size:13px; color:var(--text-secondary); margin-top:6px;">Maduka ya nguo, viatu, accessories, vipodozi na beauty products.</p></div>
+            <div class="card" style="text-align:center;"><h4>💇 Services</h4><p data-i18n="s4" style="font-size:13px; color:var(--text-secondary); margin-top:6px;">Salons, barbershops, repair shops, cleaning na professional services.</p></div>
+            <div class="card" style="text-align:center;"><h4>🚚 Suppliers</h4><p data-i18n="s5" style="font-size:13px; color:var(--text-secondary); margin-top:6px;">Wholesalers, distributors, agricultural suppliers na manufacturers.</p></div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="suppliers">
+        <div class="section-title">
+            <h2 data-i18n="sup_title">🚚 Mtandao wa <span>Wasambazaji (Suppliers)</span></h2>
+            <p data-i18n="sup_sub">Unganisha biashara yako na wauzaji wa jumla na viwanda, agiza mizigo (Purchase Orders) na ufuatilie madeni.</p>
+        </div>
+        <div class="grid-auto">
+            <div class="card">
+                <span class="module-num">WHOLESALE & FMCG</span>
+                <h4>Kariakoo & Regional Distributors</h4>
+                <p data-i18n="sup1" style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 15px;">Wasambazaji wa bidhaa za maduka ya rejareja, vyakula, na vifaa vya nyumbani kwa bei ya jumla.</p>
+                <button class="btn-outline" style="width:100%;" onclick="sendWhatsApp('Nahitaji kuunganishwa na Wasambazaji wa Jumla (FMCG)')" data-i18n="sup_btn1">📩 Agiza Mzigo / Jiunge</button>
+            </div>
+            <div class="card">
+                <span class="module-num">FASHION & ELECTRONICS</span>
+                <h4>Import & Direct Suppliers</h4>
+                <p data-i18n="sup2" style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 15px;">Wasambazaji wa nguo, viatu, simu na vipodozi wanaokuletea mzigo dukani kwako.</p>
+                <button class="btn-outline" style="width:100%;" onclick="sendWhatsApp('Nahitaji Wasambazaji wa Nguo, Viatu na Vifaa')" data-i18n="sup_btn2">📩 Agiza Mzigo / Jiunge</button>
+            </div>
+            <div class="card">
+                <span class="module-num">SUPPLIER PORTAL</span>
+                <h4 data-i18n="sup3_t">Wewe ni Msambazaji?</h4>
+                <p data-i18n="sup3" style="font-size:13.5px; color:var(--text-secondary); margin:8px 0 15px;">Sajili kampuni yako kwenye BizFasta Supplier Marketplace uuze bidhaa zako kwa maelfu ya maduka.</p>
+                <button class="btn-orange" style="width:100%; justify-content:center;" onclick="sendWhatsApp('Nataka kusajili kampuni yangu kama Msambazaji (Supplier) kwenye BizFasta')" data-i18n="sup_btn3">🚀 Jisajili Kama Supplier</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="ai-assistant">
+        <div class="section-title">
+            <h2>🤖 <span>AI Business Assistant</span> (Module 5.12)</h2>
+            <p data-i18n="ai_sub">Uliza chochote kuhusu mwenendo wa mauzo, ushauri wa stock, au jinsi ya kukuza faida yako.</p>
+        </div>
+        <div class="ai-box">
+            <div class="ai-chat-window" id="aiChatWindow">
+                <div class="ai-msg ai-bot" data-i18n="ai_welcome"><strong>BizFasta AI:</strong> Habari! Mimi ni msaidizi wako wa biashara. Bonyeza maswali ya mfano hapa chini au niulize chochote!</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                <button class="btn-outline" style="font-size:12px; padding:5px 10px;" onclick="askSampleAI('Ni bidhaa zipi zinakaribia kuisha?')">📦 Stock Alerts</button>
+                <button class="btn-outline" style="font-size:12px; padding:5px 10px;" onclick="askSampleAI('Nipe uchambuzi wa mauzo na faida')">💰 Profit Analysis</button>
+                <button class="btn-outline" style="font-size:12px; padding:5px 10px;" onclick="askSampleAI('Nipendekezee njia za kuongeza wateja')">📈 Grow Sales</button>
+            </div>
+            <div class="ai-input-row">
+                <input type="text" id="aiUserInput" placeholder="Andika swali lako hapa / Type your question here..." onkeypress="if(event.key==='Enter') sendAIMessage()">
+                <button class="btn-orange" onclick="sendAIMessage()" data-i18n="ai_btn">Uliza AI ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="payments">
+        <div class="section-title">
+            <h2 data-i18n="pay_title">💳 <span>Malipo & Vifurushi</span> (Payments & Subscriptions)</h2>
+            <p data-i18n="pay_sub">Lipia kifurushi chako au pokea malipo ya wateja wako kupitia mitandao ya simu na benki.</p>
+        </div>
+        <div class="pay-methods">
+            <div class="pay-badge" style="color:#e60000;">📱 M-Pesa</div>
+            <div class="pay-badge" style="color:#00377b;">📱 Mixx by Yas (Tigo Pesa)</div>
+            <div class="pay-badge" style="color:#ed1c24;">📱 Airtel Money</div>
+            <div class="pay-badge" style="color:#ff6b00;">📱 HaloPesa</div>
+            <div class="pay-badge">💳 Visa / Mastercard</div>
+        </div>
+        <div class="grid-auto">
+            <div class="card">
+                <h3>Starter (Freemium)</h3>
+utton class="btn-outline" style="font-size:12px; padding:5px 10px;" onclick="askSampleAI('Ni bidhaa zipi zinakaribia kuisha?')">📦 Stock Alerts</button>
+                <button class="btn-outline" style="font-size:12px; padding:5px 10px;" onclick="askSampleAI('Nipe uchambuzi wa mauzo na faida')">💰 Profit Analysis</button>
+                <button class="btn-outline" style="font-size:12px; padding:5px 10px;" onclick="askSampleAI('Nipendekezee njia za kuongeza wateja')">📈 Grow Sales</button>
+            </div>
+            <div class="ai-input-row">
+                <input type="text" id="aiUserInput" placeholder="Andika swali lako hapa / Type your question here..." onkeypress="if(event.key==='Enter') sendAIMessage()">
+                <button class="btn-orange" onclick="sendAIMessage()" data-i18n="ai_btn">Uliza AI ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-alt" id="payments">
+        <div class="section-title">
+            <h2 data-i18n="pay_title">💳 <span>Malipo & Vifurushi</span> (Payments & Subscriptions)</h2>
+            <p data-i18n="pay_sub">Lipia kifurushi chako au pokea malipo ya wateja wako kupitia mitandao ya simu na benki.</p>
+        </div>
+        <div class="pay-methods">
+            <div class="pay-badge" style="color:#e60000;">📱 M-Pesa</div>
+            <div class="pay-badge" style="color:#00377b;">📱 Mixx by Yas (Tigo Pesa)</div>
+            <div class="pay-badge" style="color:#ed1c24;">📱 Airtel Money</div>
+            <div class="pay-badge" style="color:#ff6b00;">📱 HaloPesa</div>
+            <div class="pay-badge">💳 Visa / Mastercard</div>
+        </div>
+        <div class="grid-auto">
+            <div class="card">
+                <h3>Starter (Freemium)</h3>
+                <div style="font-size:24px; font-weight:900; color:var(--orange-main); margin:8px 0;">BURE / Free</div>
+                <p data-i18n="p1" style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">Biashara ndogo zinazoanza kurekodi mauzo, risiti na stock.</p>
+                <button class="btn-outline" style="width:100%;" onclick="openPaymentModal('Starter Plan', 'BURE (Free)')" data-i18n="p_btn1">Anza Bure</button>
+            </div>
+            <div class="card" style="border:2px solid var(--orange-main);">
+                <span style="background:var(--orange-main); color:#fff; font-size:11px; padding:2px 8px; border-radius:4px; font-weight:700;">POPULAR</span>
+                <h3 style="margin-top:6px;">Growth Plan</h3>
+                <div style="font-size:24px; font-weight:900; color:var(--orange-main); margin:8px 0;">Growth</div>
+                <p data-i18n="p2" style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">Online Store, Order Management, CRM, Wafanyakazi, na Ripoti za kina.</p>
+                <button class="btn-orange" style="width:100%; justify-content:center;" onclick="openPaymentModal('Growth Plan', 'Growth Subscription')" data-i18n="p_btn2">💳 Chagua Growth</button>
+            </div>
+            <div class="card">
+                <h3>Professional</h3>
+                <div style="font-size:24px; font-weight:900; color:var(--orange-main); margin:8px 0;">Pro</div>
+                <p data-i18n="p3" style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">Supplier Management, Purchase Orders, AI Assistant, na Advanced Controls.</p>
+                <button class="btn-orange" style="width:100%; justify-content:center;" onclick="openPaymentModal('Professional Plan', 'Pro Subscription')" data-i18n="p_btn3">💳 Chagua Pro</button>
+            </div>
+            <div class="card">
+                <h3>Enterprise</h3>
+                <div style="font-size:24px; font-weight:900; color:var(--orange-main); margin:8px 0;">Custom</div>
+                <p data-i18n="p4" style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">Multi-branch management, Custom API Integrations, na Dedicated Support.</p>
+                <button class="btn-outline" style="width:100%;" onclick="openPaymentModal('Enterprise Plan', 'Custom Enterprise')" data-i18n="p_btn4">Wasiliana Nasi</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="leaders">
+        <div class="section-title">
+            <h2>🤝 <span>Partners & Leadership</span></h2>
+            <p data-i18n="lead_sub">BizFasta inaendeshwa na <strong>INVERT TECHNOLOGIES</strong> kwa ushirikiano na wadau wa teknolojia, fedha, na biashara.</p>
+        </div>
+        <div class="grid-auto" style="margin-bottom:30px;">
+            <div class="card" style="text-align:center;">
+                <div style="width:60px; height:60px; border-radius:50%; background:var(--orange-main); color:white; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">IT</div>
+                <h4>Executive Leadership</h4>
+                <p style="font-size:12.5px; color:var(--orange-main); font-weight:700;">INVERT TECHNOLOGIES</p>
+                <p data-i18n="l1" style="font-size:13.5px; color:var(--text-secondary); margin-top:8px;">Dira ya kujenga mfumo mkuu wa kuendesha biashara Tanzania, Afrika Mashariki, na Dunia nzima.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="width:60px; height:60px; border-radius:50%; background:#111827; color:white; font-size:22px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">⚙️</div>
+                <h4>Product & Engineering</h4>
+                <p style="font-size:12.5px; color:var(--orange-main); font-weight:700;">Software, AI & Security</p>
+                <p data-i18n="l2" style="font-size:13.5px; color:var(--text-secondary); margin-top:8px;">Timu ya wataalamu wa mifumo ya kidigitali, usalama wa data, na miundombinu ya malipo.</p>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div style="width:60px; height:60px; border-radius:50%; background:#059669; color:white; font-size:22px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">🌍</div>
+                <h4>Strategic Partners</h4>
+                <p style="font-size:12.5px; color:var(--orange-main); font-weight:700;">Payment & Business Networks</p>
+                <p data-i18n="l3" style="font-size:13.5px; color:var(--text-secondary); margin-top:8px;">Ushirikiano na Payment Aggregators, vyama vya wafanyabiashara, na washauri wa kodi.</p>
+            </div>
+        </div>
+        <div style="text-align:center;">
+            <button class="btn-orange" onclick="sendWhatsApp('Habari! Ningependa kuwa Partner au Mwekezaji kwenye BizFasta (INVERT TECHNOLOGIES).')" data-i18n="lead_btn">🤝 Omba Ushirikiano (Become a Partner)</button>
+        </div>
+    </section>
+
+    <footer>
+        <div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; border-bottom:1px solid #1e293b; padding-bottom:25px;">
+            <div>
+                <h3 style="color:white; font-size:22px;">BIZ<span style="color:var(--orange-main);">FASTA</span></h3>
+                <p>Manage. Grow. Trade Faster. • A Product by INVERT TECHNOLOGIES</p>
+            </div>
+            <div>
+                <p>📱 Direct WhatsApp: <a href="https://wa.me" target="_blank" style="color:#25D366; font-weight:bold;">+255 623 599 652</a></p>
+                <p>📍 Initial Market: Tanzania → East Africa → Global</p>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:20px; font-size:12.5px; color:#64748b;">© 2026 BizFasta — INVERT TECHNOLOGIES. All Rights Reserved.</p>
+    </footer>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box">
+            <button onclick="closeModal('authModal')" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-primary);">✕</button>
+            <h2 id="authTitle" style="margin-bottom:6px;">Karibu BizFasta 🚀</h2>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">Ingia au fungua akaunti ya biashara yako sasa.</p>
+            <div style="display:flex; gap:8px; margin-bottom:16px;">
+                <button class="btn-outline" style="flex:1;" onclick="switchAuthTab('login')">Ingia (Login)</button>
+                <button class="btn-orange" style="flex:1; justify-content:center;" onclick="switchAuthTab('signup')">Jisajili (Sign Up)</button>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="bizNameGroup">
+                    <label>Jina la Biashara / Business Name</label>
+                    <input type="text" id="authBizName" placeholder="Kariakoo Classic Shoes">
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Simu / Phone (WhatsApp)</label>
+                    <input type="tel" id="authPhone" placeholder="07XX XXX XXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Neno la Siri / Password</label>
+                    <input type="password" id="authPass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-orange" style="width:100%; justify-content:center; padding:12px;" id="authSubmitBtn">Jisajili Sasa</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box">
+            <button onclick="closeModal('paymentModal')" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-primary);">✕</button>
+            <h3>💳 Kamilisha Kifurushi / Complete Plan</h3>
+            <p id="payPlanInfo" style="color:var(--orange-main); font-weight:800; margin:8px 0 14px;"></p>
+gia au fungua akaunti ya biashara yako sasa.</p>
+            <div style="display:flex; gap:8px; margin-bottom:16px;">
+                <button class="btn-outline" style="flex:1;" onclick="switchAuthTab('login')">Ingia (Login)</button>
+                <button class="btn-orange" style="flex:1; justify-content:center;" onclick="switchAuthTab('signup')">Jisajili (Sign Up)</button>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="bizNameGroup">
+                    <label>Jina la Biashara / Business Name</label>
+                    <input type="text" id="authBizName" placeholder="Kariakoo Classic Shoes">
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Simu / Phone (WhatsApp)</label>
+                    <input type="tel" id="authPhone" placeholder="07XX XXX XXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Neno la Siri / Password</label>
+                    <input type="password" id="authPass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-orange" style="width:100%; justify-content:center; padding:12px;" id="authSubmitBtn">Jisajili Sasa</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box">
+            <button onclick="closeModal('paymentModal')" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-primary);">✕</button>
+            <h3>💳 Kamilisha Kifurushi / Complete Plan</h3>
+            <p id="payPlanInfo" style="color:var(--orange-main); font-weight:800; margin:8px 0 14px;"></p>
+            <form onsubmit="handlePaymentSubmit(event)">
+                <div class="form-group">
+                    <label>Chagua Njia ya Malipo / Payment Method</label>
+                    <select id="payMethod">
+                        <option value="M-Pesa (Vodacom)">M-Pesa (Vodacom)</option>
+                        <option value="Mixx by Yas (Tigo Pesa)">Mixx by Yas (Tigo Pesa)</option>
+                        <option value="Airtel Money">Airtel Money</option>
+                        <option value="HaloPesa">HaloPesa</option>
+                        <option value="Visa / Mastercard">Visa / Mastercard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Simu ya Malipo / Payment Phone</label>
+                    <input type="tel" id="payPhone" placeholder="07XX XXX XXX" required>
+                </div>
+                <button type="submit" class="btn-orange" style="width:100%; justify-content:center; padding:12px;">Thibitisha Kupitia WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="drawer" id="notifDrawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:10px; margin-bottom:15px;">
+            <h3>🔔 Notifications</h3>
+            <button onclick="toggleDrawer('notifDrawer')" style="background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-primary);">✕</button>
+        </div>
+        <div class="card" style="margin-bottom:10px; padding:12px;"><strong>📦 Stock Alert:</strong> Viatu vya Nike Air vimebaki pea 3 tu dukani!</div>
+        <div class="card" style="margin-bottom:10px; padding:12px;"><strong>💰 Mauzo Mapya:</strong> Muamala wa TZS 45,000 umerekodiwa via M-Pesa.</div>
+        <div class="card" style="padding:12px;"><strong>🤖 AI Tip:</strong> Mauzo ya Ijumaa yamepanda kwa 18% wiki hii.</div>
+    </div>
+
+    <div class="drawer" id="settingsDrawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:10px; margin-bottom:15px;">
+            <h3>⚙️ Settings</h3>
+            <button onclick="toggleDrawer('settingsDrawer')" style="background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-primary);">✕</button>
+        </div>
+        <button class="btn-outline" style="width:100%; margin-bottom:12px;" onclick="toggleTheme()">🌓 Light / Dark Mode</button>
+        <button class="btn-outline" style="width:100%; margin-bottom:12px;" onclick="toggleLanguage()">🌐 Switch Language (SW / EN)</button>
+        <label style="font-size:13px; font-weight:700;">Currency:</label>
+        <select style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);">
+            <option>TZS — Tanzanian Shilling</option>
+            <option>KES — Kenyan Shilling</option>
+            <option>USD — US Dollar</option>
+        </select>
+    </div>
+
+    <a href="https://wa.me." target="_blank" class="whatsapp-float">💬 WhatsApp 0623599652</a>
+
+    <script>
+        const WA_NUMBER = "255623599652";
+        function sendWhatsApp(msg) { window.open(`https://wa.me{WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank'); }
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.setAttribute('data-theme', html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+        }
+        function toggleDrawer(id) {
+            document.querySelectorAll('.drawer').forEach(d => { if (d.id !== id) d.classList.remove('open'); });
+            document.getElementById(id).classList.toggle('open');
+        }
+
+        let authMode = 'signup';
+        function openModal(id, mode = 'signup') {
+            document.getElementById(id).classList.add('active');
+            if (id === 'authModal') switchAuthTab(mode);
+        }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function switchAuthTab(mode) {
+            authMode = mode;
+            document.getElementById('bizNameGroup').style.display = mode === 'signup' ? 'block' : 'none';
+            document.getElementById('authTitle').innerText = mode === 'signup' ? 'Fungua Akaunti / Sign Up 🚀' : 'Ingia / Login 🔐';
+            document.getElementById('authSubmitBtn').innerText = mode === 'signup' ? 'Jisajili / Sign Up' : 'Ingia / Login';
+        }
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const biz = document.getElementById('authBizName').value || 'Biashara Yangu';
+            const phone = document.getElementById('authPhone').value;
+            const msg = authMode === 'signup'
+                ? `Habari BizFasta! Nimejisajili:\n- Biashara: ${biz}\n- Simu: ${phone}\nNaomba kuwezeshewa akaunti.`
+                : `Habari BizFasta! Nataka kuingia kwenye akaunti yangu (${phone}).`;
+            closeModal('authModal');
+            sendWhatsApp(msg);
+        }
+
+        let selectedPlan = '';
+        function openPaymentModal(plan, price) {
+            selectedPlan = `${plan} (${price})`;
+            document.getElementById('payPlanInfo').innerText = `Plan: ${selectedPlan}`;
+            openModal('paymentModal');
+        }
+        function handlePaymentSubmit(e) {
+            e.preventDefault();
+            const method = document.getElementById('payMethod').value;
+            const phone = document.getElementById('payPhone').value;
+            sendWhatsApp(`Habari BizFasta! Nataka kulipia/kujiunga:\n- Plan: ${selectedPlan}\n- Method: ${method}\n- Phone: ${phone}`);
+            closeModal('paymentModal');
+        }
+
+        function askSampleAI(q) { document.getElementById('aiUserInput').value = q; sendAIMessage(); }
+        function sendAIMessage() {
+            const input = document.getElementById('aiUserInput');
+            const q = input.value.trim();
+            if (!q) return;
+            const win = document.getElementById('aiChatWindow');
+            win.innerHTML += `<div class="ai-msg ai-user">${q}</div>`;
+            input.value = '';
+            let reply = lang === 'sw'
+                ? "Asante! Kwenye mfumo kamili wa BizFasta, AI inasoma database ya duka lako na kukupa majibu sahihi papo hapo."
+                : "Thank you! In the full BizFasta system, AI reads your store database and gives real-time insights instantly.";
+            const low = q.toLowerCase();
+            if (low.includes('isha') || low.includes('stock')) {
+                reply = lang === 'sw'
+                    ? "📦 <strong>Stock Alert:</strong> Bidhaa 3 zinakaribia kuisha (Viatu vya Ngozi vimebaki pea 2). Agiza mzigo mpya kupitia <em>Wasambazaji</em>."
+                    : "📦 <strong>Stock Alert:</strong> 3 items are running low (Leather Shoes have 2 pairs left). Restock via <em>Suppliers</em>.";
+            } else if (low.includes('faida') || low.includes('profit') || low.includes('mauzo')) {
+                reply = lang === 'sw'
+                    ? "💰 <strong>Ripoti ya Wiki:</strong> Mauzo ni TZS 1,450,000, matumizi TZS 320,000, faida halisi ni <strong>TZS 1,130,000</strong> (+14%)."
+                    : "💰 <strong>Weekly Report:</strong> Sales TZS 1,450,000, expenses TZS 320,000, net profit is <strong>TZS 1,130,000</strong> (+14%).";
+            } else if (low.includes('wateja') || low.includes('grow') || low.includes('kuza')) {
+                reply = lang === 'sw'
+                    ? "📈 <strong>Ushauri wa AI:</strong> Tumia <em>Online Store Link</em> kushiriki bidhaa WhatsApp na uwape punguzo wateja wako wa mara mara."
+                    : "📈 <strong>AI Advice:</strong> Share your <em>Online Store Link</em> on WhatsApp and offer loyalty discounts to repeat customers.";
+            }
+            setTimeout(() => {
+                win.innerHTML += `<div class="ai-msg ai-bot"><strong>BizFasta AI:</strong> ${reply}</div>`;
+                win.scrollTop = win.scrollHeight;
+            }, 350);
+        }
+
+ sahihi papo hapo.
+
+                : "Thank you! In the full BizFasta system, AI reads your store database and gives real-time insights instantly.";
+            const low = q.toLowerCase();
+            if (low.includes('isha') || low.includes('stock')) {
+                reply = lang === 'sw'
+                    ? "📦 <strong>Stock Alert:</strong> Bidhaa 3 zinakaribia kuisha (Viatu vya Ngozi vimebaki pea 2). Agiza mzigo mpya kupitia <em>Wasambazaji</em>."
+                    : "📦 <strong>Stock Alert:</strong> 3 items are running low (Leather Shoes have 2 pairs left). Restock via <em>Suppliers</em>.";
+            } else if (low.includes('faida') || low.includes('profit') || low.includes('mauzo')) {
+                reply = lang === 'sw'
+                    ? "💰 <strong>Ripoti ya Wiki:</strong> Mauzo ni TZS 1,450,000, matumizi TZS 320,000, faida halisi ni <strong>TZS 1,130,000</strong> (+14%)."
+                    : "💰 <strong>Weekly Report:</strong> Sales TZS 1,450,000, expenses TZS 320,000, net profit is <strong>TZS 1,130,000</strong> (+14%).";
+            } else if (low.includes('wateja') || low.includes('grow') || low.includes('kuza')) {
+                reply = lang === 'sw'
+                    ? "📈 <strong>Ushauri wa AI:</strong> Tumia <em>Online Store Link</em> kushiriki bidhaa WhatsApp na uwape punguzo wateja wako wa mara mara."
+                    : "📈 <strong>AI Advice:</strong> Share your <em>Online Store Link</em> on WhatsApp and offer loyalty discounts to repeat customers.";
+            }
+            setTimeout(() => {
+                win.innerHTML += `<div class="ai-msg ai-bot"><strong>BizFasta AI:</strong> ${reply}</div>`;
+                win.scrollTop = win.scrollHeight;
+            }, 350);
+        }
+
+        let lang = 'sw';
+        const dict = {
+            sw: {
+                nav_how: "Inavyofanya Kazi", nav_modules: "Modules 13", nav_suppliers: "Wasambazaji", nav_ai: "AI Assistant", nav_payments: "Malipo", nav_leaders: "Partners & Leaders",
+                btn_login: "Ingia", btn_signup: "Jisajili",
+                hero_title: "Endesha na Kuza Biashara Yako Kwa <span>Urahisi Zaidi</span>",
+                hero_desc: "BizFasta ni mfumo wa kidigitali unaosaidia watu kuendesha, kusimamia na kukuza biashara zao kwa urahisi kupitia simu au kompyuta. Simamia bidhaa, mauzo, matumizi, wateja, wasambazaji na wafanyakazi sehemu moja.",
+                cta_start: "🚀 Anza Bure Sasa", b1: "Kusimamia Biashara", b2: "Kujua Bidhaa (Stock)", b3: "Mauzo na Matumizi", b4: "Wateja & Wafanyakazi", b5: "Ukuaji wa Biashara", b6: "Masoko Duniani",
+                ex_title: "👟 Mfano Rahisi: Una Duka la Viatu", ex_sub: "Fikiria una duka, mgahawa, saluni au biashara ya nguo. Badala ya madaftari mengi, unatumia BizFasta kujua:",
+                ex_1: "Una viatu vingapi dukani kwa sasa.", ex_2: "Umeuza viatu vingapi leo.", ex_3: "Umepata pesa na faida kiasi gani.", ex_4: "Ni bidhaa zipi zimeisha na zinahitaji kuagizwa.", ex_5: "Biashara yako inaendeleaje kwa ujumla.",
+                dream_title: "🌍 Ndoto ya BizFasta", dream_desc: "Kuwa jukwaa moja linaloweza kusaidia biashara ndogo na kubwa duniani kote kukua, kufanya kazi kwa urahisi na kufanikiwa.",
+                dream_short: "<strong>Kwa kifupi:</strong> BizFasta ni sehemu moja ya kusimamia, kuendesha na kukuza biashara yako.", btn_wa: "💬 Wasiliana Nasi WhatsApp",
+                mod_title: "Mfumo Mmoja, <span>Modules 13</span> Zenye Nguvu", mod_sub: "Kila kitu kwenye Business Plan yako kimeunganishwa hapa. Bonyeza module yoyote kuomba maelezo WhatsApp.",
+                m1: "Muhtasari wa mauzo, miamala ya siku, mapato, matumizi na stock alerts.", m2: "Kurekodi mauzo, invoices, receipts, discounts, returns na historia ya malipo.",
+                m3: "Bidhaa, categories, picha, bei za kununua/kuuza, barcode support na low-stock alerts.", m4: "Mapato, matumizi, madeni, profit-and-loss estimates na audit trail.",
+                m5: "Taarifa za wateja, historia ya manunuzi, customer groups na matangazo.", m6: "Wafanyakazi, role-based permissions, staff activity reports na kudhibiti access.",
+                m7: "Kuhifadhi suppliers, purchase orders na kufuatilia supplier balances.", m8: "Ukurasa wa kidijitali wa duka lako. Wateja wanaona bidhaa na kuagiza bila akaunti.",
+                m9: "Kupokea na kuthibitisha oda, kusimamia order status na malipo yaliyokamilika.", m10: "Product links, kushiriki bidhaa social media na kampeni za wateja.",
+                m11: "Sales trends, expenses, stock performance na viashiria vya ukuaji.", m12: "Akili Mnemba inayochambua mauzo, kutoa stock alerts na kufupisha ripoti.",
+                m13: "Kusimamia vifurushi, billing, sarafu, kodi na mipangilio ya biashara.",
+                seg_title: "Inafaa Kwa <span>Aina Zote</span> za Biashara", seg_sub: "Iwe una duka, mgahawa, saluni, au kampuni kubwa yenye matawi mengi.",
+                s1: "Maduka ya rejareja na jumla, supermarkets, mini-markets na vifaa vya nyumbani.", s2: "Migahawa, mama lishe, cafeterias, fast-food businesses na bakeries.",
+                s3: "Maduka ya nguo, viatu, accessories, vipodozi na beauty products.", s4: "Salons, barbershops, repair shops, cleaning na professional services.",
+                s5: "Wholesalers, distributors, agricultural suppliers na manufacturers.",
+                sup_title: "🚚 Mtandao wa <span>Wasambazaji (Suppliers)</span>", sup_sub: "Unganisha biashara yako na wauzaji wa jumla na viwanda, agiza mizigo (Purchase Orders) na ufuatilie madeni.",
+                sup1: "Wasambazaji wa bidhaa za maduka ya rejareja, vyakula, na vifaa vya nyumbani kwa bei ya jumla.", sup_btn1: "📩 Agiza Mzigo / Jiunge",
+                sup2: "Wasambazaji wa nguo, viatu, simu na vipodozi wanaokuletea mzigo dukani kwako.", sup_btn2: "📩 Agiza Mzigo / Jiunge",
+                sup3_t: "Wewe ni Msambazaji?", sup3: "Sajili kampuni yako kwenye BizFasta Supplier Marketplace uuze bidhaa zako kwa maelfu ya maduka.", sup_btn3: "🚀 Jisajili Kama Supplier",
+                ai_sub: "Uliza chochote kuhusu mwenendo wa mauzo, ushauri wa stock, au jinsi ya kukuza faida yako.",
+                ai_welcome: "<strong>BizFasta AI:</strong> Habari! Mimi ni msaidizi wako wa biashara. Bonyeza maswali ya mfano hapa chini au niulize chochote!", ai_btn: "Uliza AI ✨",
+                pay_title: "💳 <span>Malipo & Vifurushi</span> (Payments & Subscriptions)", pay_sub: "Lipia kifurushi chako au pokea malipo ya wateja wako kupitia mitandao ya simu na benki.",
+                p1: "Biashara ndogo zinazoanza kurekodi mauzo, risiti na stock.", p_btn1: "Anza Bure",
+                p2: "Online Store, Order Management, CRM, Wafanyakazi, na Ripoti za kina.", p_btn2: "💳 Chagua Growth",
+                p3: "Supplier Management, Purchase Orders, AI Assistant, na Advanced Controls.", p_btn3: "💳 Chagua Pro",
+                p4: "Multi-branch management, Custom API Integrations, na Dedicated Support.", p_btn4: "Wasiliana Nasi",
+                lead_sub: "BizFasta inaendeshwa na <strong>INVERT TECHNOLOGIES</strong> kwa ushirikiano na wadau wa teknolojia, fedha, na biashara.",
+                l1: "Dira ya kujenga mfumo mkuu wa kuendesha biashara Tanzania, Afrika Mashariki, na Dunia nzima.",
+                l2: "Timu ya wataalamu wa mifumo ya kidigitali, usalama wa data, na miundombinu ya malipo.",
+                l3: "Ushirikiano na Payment Aggregators, vyama vya wafanyabiashara, na washauri wa kodi.", lead_btn: "🤝 Omba Ushirikiano (Become a Partner)"
+            },
+            en: {
+                nav_how: "How It Works", nav_modules: "13 Modules", nav_suppliers: "Suppliers", nav_ai: "AI Assistant", nav_payments: "Payments", nav_leaders: "Partners & Leaders",
+                btn_login: "Login", btn_signup: "Sign Up",
+                hero_title: "Run and Grow Your Business <span>Much Easier</span>",
+                hero_desc: "BizFasta is a digital platform helping people run, manage, and grow their businesses easily via phone or computer. Manage products, sales, expenses, customers, suppliers, and staff in one place.",
+                cta_start: "🚀 Start Free Now", b1: "Manage Business", b2: "Track Inventory", b3: "Sales & Expenses", b4: "Customers & Staff", b5: "Business Growth", b6: "Global Markets",
+                ex_title: "👟 Simple Example: You Own a Shoe Shop", ex_sub: "Imagine running a shop, restaurant, salon, or clothing store. Instead of multiple notebooks, use BizFasta to know:",
+                ex_1: "How many shoes you currently have in stock.", ex_2: "How many shoes you sold today.", ex_3: "How much revenue and profit you made.", ex_4: "Which items are out of stock and need restocking.", ex_5: "How your overall business is performing.",
+                dream_title: "🌍 The BizFasta Dream", dream_desc: "To be the single platform helping small and large businesses worldwide grow, operate easily, and succeed.",
+                dream_short: "<strong>In short:</strong> BizFasta is one place to manage, run, and grow your business.", btn_wa: "💬 Contact Us on WhatsApp",
+                mod_title: "One System, <span>13 Powerful Modules</span>", mod_sub: "Everything in your Business Plan integrated here. Click any module to inquire on WhatsApp.",
+                m1: "Summary of daily sales, transactions, income, expenses, and low-stock alerts.", m2: "Record sales, generate invoices & receipts, manage discounts, returns, and payment history.",
+                m3: "Add products, categories, photos, buy/sell prices, barcode support, and stock alerts.", m4: "Track income, expenses, debts, profit-and-loss estimates, and financial audit trails.",
+                m5: "Store customer details securely, purchase history, customer groups, and promo messaging.", m6: "Add                 // Hakikisha mstari uliotangulia umefungwa vizuri, mfano:"
+
+                // mod_staff_desc: "Manage staff with role-based permissions, track user activity reports, and control access.",
+
+                b1: "Easy Setup", 
+                b2: "Smart Inventory", 
+                b3: "Sales & Expenses", 
+                b4: "Customers & Staff", 
+                b5: "Business Growth", 
+                b6: "Global Markets",
+                ex_title: "👟 Simple Example: You Own a Shoe Shop", 
+                ex_sub: "Imagine running a shop, restaurant, salon, or clothing store. Instead of multiple notebooks, use BizFasta to know:",
+
+                ex_1: "How many shoes you currently have in stock.", ex_2: "How many shoes you sold today.", ex_3: "How much revenue and profit you made.", ex_4: "Which items are out of stock and need restocking.", ex_5: "How your overall business is performing.",
+                dream_title: "🌍 The BizFasta Dream", dream_desc: "To be the single platform helping small and large businesses worldwide grow, operate easily, and succeed.",
+                dream_short: "<strong>In short:</strong> BizFasta is one place to manage, run, and grow your business.", btn_wa: "💬 Contact Us on WhatsApp",
+                mod_title: "One System, <span>13 Powerful Modules</span>", mod_sub: "Everything in your Business Plan integrated here. Click any module to inquire on WhatsApp.",
+                m1: "Summary of daily sales, transactions, income, expenses, and low-stock alerts.", m2: "Record sales, generate invoices & receipts, manage discounts, returns, and payment history.",
+                m3: "Add products, categories, photos, buy/sell prices, barcode support, and stock alerts.", m4: "Track income, expenses, debts, profit-and-loss estimates, and financial audit trails.",
+                m5: "Store customer details securely, purchase history, customer groups, and promo messaging.", m6: "Add staff with role-based permissions, track user activity reports, and control access.",
+                m7: "Save suppliers, create purchase orders, and track supplier balances and history.", m8: "Your digital business storefront with products, prices, and photos. Customers order without an account.",
+                m9: "Receive and confirm orders, manage order status, and track completed payments.", m10: "Share product links on social platforms and run customer marketing campaigns.",
+                m11: "Visual charts for sales trends, expenses, stock performance, and business growth indicators.", m12: "Artificial Intelligence that summarizes business health, analyzes sales, and gives stock alerts.",
+                m13: "Manage subscription plans, billing, currencies, tax settings, and business notifications.",
+                seg_title: "Built For <span>All Types</span> of Businesses", seg_sub: "Whether you run a small shop, restaurant, salon, or a large multi-branch enterprise.",
+                s1: "Retail & wholesale shops, supermarkets, mini-markets, and household stores.", s2: "Restaurants, local eateries, cafeterias, fast-food businesses, and bakeries.",
+                s3: "Clothing stores, shoe shops, accessories, cosmetics, and beauty products.", s4: "Salons, barbershops, repair shops, cleaning, and professional services.",
+                s5: "Wholesalers, distributors, agricultural suppliers, and manufacturers.",
+                sup_title: "🚚 <span>Suppliers Network</span> & Marketplace", sup_sub: "Connect your business with wholesalers and manufacturers, place purchase orders, and track balances.",
+                sup1: "Wholesale suppliers of retail goods, food items, and household products at factory prices.", sup_btn1: "📩 Order Stock / Connect",
+                sup2: "Direct suppliers of clothing, shoes, electronics, and cosmetics delivered to your shop.", sup_btn2: "📩 Order Stock / Connect",
+                sup3_t: "Are You a Supplier?", sup3: "Register your company on BizFasta Supplier Marketplace to sell directly to thousands of businesses.", sup_btn3: "🚀 Register as Supplier",
+                ai_sub: "Ask anything about sales trends, inventory advice, or how to increase your profit.",
+                ai_welcome: "<strong>BizFasta AI:</strong> Hello! I am your AI business assistant. Click a sample question below or ask me anything!", ai_btn: "Ask AI ✨",
+                pay_title: "💳 <span>Payments & Subscriptions</span>", pay_sub: "Pay for your subscription or receive customer payments securely via Mobile Money & Cards.",
+                p1: "For starting micro-businesses recording daily sales, receipts, and stock.", p_btn1: "Start Free",
+                p2: "Includes Online Store, Order Management, CRM, Staff Permissions, and detailed reports.", p_btn2: "💳 Choose Growth",
+                p3: "Includes Supplier Management, Purchase Orders, AI Assistant, and Advanced Controls.", p_btn3: "💳 Choose Pro",
+                p4: "Multi-branch management, Custom API Integrations, and Dedicated 24/7 Support.", p_btn4: "Contact Us",
+                lead_sub: "BizFasta is powered by <strong>INVERT TECHNOLOGIES</strong> in partnership with technology, finance, and business leaders.",
+                l1: "Strategic vision to build the leading business operating platform across Tanzania, East Africa, and globally.",
+                l2: "Engineering team dedicated to software architecture, AI intelligence, and enterprise data security.",
+                l3: "Collaborating with Payment Aggregators, business associations, and tax/accounting consultants.", lead_btn: "🤝 Become a Partner"
+            }
+        };
+
+        function toggleLanguage() {
+            lang = lang === 'sw' ? 'en' : 'sw';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[lang][k]) el.innerHTML = dict[lang][k];
+            });
+        }
+    </script>
+    <script>
+    const searchInput = document.getElementById('bizSearchInput');
+    const searchResults = document.getElementById('bizSearchResults');
+    const clearBtn = document.getElementById('bizClearBtn');
+
+    searchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+        searchResults.innerHTML = '';
+
+        // Badilisha alama ya 🔍 kuwa ✖ kama kuna maandishi
+        clearBtn.textContent = query ? '✖' : '🔍';
+
+        if (!query) {
+            searchResults.style.display = 'none';
+            return;
+        }
+
+        // Inatafuta ndani ya kadi zote (.card na .benefit-card)
+        const searchableItems = document.querySelectorAll('.card, .benefit-card');
+        let matches = 0;
+
+        searchableItems.forEach((item) => {
+            const text = item.innerText.trim();
+            if (text.toLowerCase().includes(query)) {
+                matches++;
+                const title = item.querySelector('h3, h4')?.innerText || text.slice(0, 45) + '...';
+                const snippet = text.replace(title, '').trim().slice(0, 55);
+
+                const div = document.createElement('div');
+                div.className = 'search-result-item';
+                div.innerHTML = `
+                    <strong>${title}</strong>
+                    <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;">
+                        ${snippet}...
+                    </div>
+                `;
+
+                div.addEventListener('click', () => {
+                    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    item.style.borderColor = 'var(--orange-main)';
+                    item.style.boxShadow = '0 0 0 4px rgba(255, 107, 0, 0.25)';
+                    
+                    setTimeout(() => {
+                        item.style.boxShadow = '';
+                    }, 2000);
+
+                    searchResults.style.display = 'none';
+                });
+
+                searchResults.appendChild(div);
+            }
+        });
+
+        if (matches === 0) {
+            searchResults.innerHTML = `
+                <div class="search-result-item" style="color: var(--text-secondary); cursor: default;">
+                    Hakuna matokeo ya "<strong>${this.value}</strong>"
+                </div>
+            `;
+        }
+
+        searchResults.style.display = 'block';
+    });
+
+    // Futa maandishi ukibonyeza ✖
+    clearBtn.addEventListener('click', () => {
+        if (searchInput.value) {
+            searchInput.value = '';
+            searchResults.style.display = 'none';
+            clearBtn.textContent = '🔍';
+            searchInput.focus();
+        }
+    });
+
+    // Funga dropdown ukibonyeza nje ya search bar
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container')) {
+            searchResults.style.display = 'none';
+        }
+    });
+</script>
+<!-- Background Overlay -->
+<div id="globalOverlay" class="overlay-bg" onclick="closeAllPopups()"></div>
+
+<!-- 1. NOTIFICATIONS DRAWER -->
+<div id="notifDrawer" class="side-drawer">
+    <div class="drawer-header">
+        <h3>🔔 Taarifa (Notifications)</h3>
+        <button class="close-btn" onclick="closeAllPopups()">✖</button>
+    </div>
+    <div class="drawer-body">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+            <span style="font-size:12px; color:var(--text-secondary);">Zisizosomwa: <strong id="unreadCountText">3</strong></span>
+            <button onclick="markAllRead()" style="background:none; border:none; color:var(--orange-main); font-size:12px; font-weight:700; cursor:pointer;">Soma zote ✔</button>
+        </div>
+
+        <div id="notifList">
+            <div class="notif-item unread" onclick="readSingleNotif(this)">
+                <h4>🎉 Karibu BizFasta!</h4>
+                <p>Akaunti yako ya majaribio ya siku 14 iko tayari kutumika.</p>
+                <span class="notif-time">Sasa hivi</span>
+            </div>
+            <div class="notif-item unread" onclick="readSingleNotif(this)">
+                <h4>📦 Tahadhari ya Stock (Low Stock)</h4>
+                <p>Bidhaa 2 zimekaribia kuisha stoo. Kagua Inventory Module.</p>
+                <span class="notif-time">Dakika 15 zilizopita</span>
+            </div>
+            <div class="notif-item unread" onclick="readSingleNotif(this)">
+                <h4>🤖 AI Business Assistant</h4>
+                <p>Ripoti yako ya mwenendo wa mauzo ya wiki hii imekamilika.</p>
+                <span class="notif-time">Saa 1 iliyopita</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. ALIBABA-STYLE SETTINGS DRAWER -->
+<div id="settingsDrawer" class="side-drawer">
+    <div class="drawer-header">
+        <h3>⚙️ Mipangilio (Preferences)</h3>
+        <button class="close-btn" onclick="closeAllPopups()">✖</button>
+    </div>
+    <div class="drawer-body">
+        <!-- Faili 1: Muonekano na Lugha -->
+        <div class="ali-setting-group">
+            <div class="ali-group-title">🌐 Lugha & Muonekano</div>
+            <div class="ali-setting-row">
+                <label>Mandhari (Theme)</label>
+                <select id="themeSelect" class="ali-select" onchange="changeTheme(this.value)">
+                    <option value="light">☀️ Mwanga (Light)</option>
+                    <option value="dark">🌙 Giza (Dark)</option>
+                </select>
+            </div>
+            <div class="ali-setting-row">
+                <label>Lugha (Language)</label>
+                <select id="langSelect" class="ali-select" onchange="saveSetting('biz_lang', this.value)">
+                    <option value="sw">🇹🇿 Kiswahili</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Faili 2: Sarafu na Eneo (Kama Alibaba) -->
+        <div class="ali-setting-group">
+            <div class="ali-group-title">💱 Sarafu & Eneo la Biashara</div>
+            <div class="ali-setting-row">
+                <label>Nchi / Eneo</label>
+                <select id="countrySelect" class="ali-select" onchange="saveSetting('biz_country', this.value)">
+                    <option value="TZ">🇹🇿 Tanzania</option>
+                    <option value="KE">🇰🇪 Kenya</option>
+                    <option value="UG">🇺🇬 Uganda</option>
+                    <option value="RW">🇷🇼 Rwanda</option>
+                </select>
+            </div>
+            <div class="ali-setting-row">
+                <label>Sarafu (Currency)</label>
+                <select id="currencySelect" class="ali-select" onchange="saveSetting('biz_currency', this.value)">
+                    <option value="TZS">TZS (Shilingi)</option>
+                    <option value="KES">KES (KSh)</option>
+                    <option value="USD">USD ($)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Faili 3: Arifa & Mfumo -->
+        <div class="ali-setting-group">
+            <div class="ali-group-title">🛡️ Arifa & Usalama</div>
+            <div class="ali-setting-row">
+                <label>Tahadhari za Low-Stock</label>
+                <input type="checkbox" checked onchange="saveSetting('biz_stock_alert', this.checked)">
+            </div>
+            <div class="ali-setting-row">
+                <label>Sauti ya Risiti (POS Sound)</label>
+                <input type="checkbox" checked onchange="saveSetting('biz_sound', this.checked)">
+            </div>
+        </div>
+
+        <button class="btn-orange" style="width:100%; justify-content:center; margin-top:10px;" onclick="applySettings()">
+            💾 Hifadhi Mipangilio
+        </button>
+    </div>
+</div>
+
+<!-- 3. INGIA & JISAJILI MODAL -->
+<div id="authModal" class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--border-color);">
+        <strong style="color:var(--orange-main);">BIZFASTA™ Account</strong>
+        <button class="close-btn" onclick="closeAllPopups()">✖</button>
+    </div>
+
+    <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Ingia (Login)</button>
+        <button id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">Jisajili (Register)</button>
+    </div>
+
+    <!-- Fomu ya Kuingia -->
+    <form id="formLogin" class="auth-form active" onsubmit="handleLogin(event)">
+        <div class="form-group">
+            <label>Barua Pepe au Namba ya Simu</label>
+            <input type="text" id="loginUser" class="form-control" placeholder="mfano: 0712345678 au juma@gmail.com" required>
+        </div>
+        <div class="form-group">
+            <label>Neno la Siri (Password)</label>
+            <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-orange" style="width:100%; justify-content:center;">Ingia Kwenye Mfumo ➔</button>
+    </form>
+
+    <!-- Fomu ya Kujisajili -->
+    <form id="formSignup" class="auth-form" onsubmit="handleSignup(event)">
+        <div class="form-group">
+            <label>Jina Kamili</label>
+            <input type="text" id="regName" class="form-control" placeholder="Mfano: Juma Mwinyi" required>
+        </div>
+        <div class="form-group">
+            <label>Jina la Biashara / Duka</label>
+            <input type="text" id="regBiz" class="form-control" placeholder="Mfano: Mwinyi Shoes Store" required>
+        </div>
+        <div class="form-group">
+            <label>Namba ya Simu</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="07XXXXXXXX" required>
+        </div>
+        <div class="form-group">
+            <label>Tengeneza Neno la Siri</label>
+            <input type="password" id="regPass" class="form-control" placeholder="Angalau herufi 6" minlength="6" required>
+        </div>
+        <button type="submit" class="btn-orange" style="width:100%; justify-content:center;">Fungua Akaunti Bure 🚀</button>
+    </form>
+</div>
+<script>
+    /* =========================================
+       1. SEARCH BAR (INATAFUTA MODULES & CARDS)
+       ========================================= */
+    const searchInput = document.getElementById('bizSearchInput');
+    const searchResults = document.getElementById('bizSearchResults');
+    const clearBtn = document.getElementById('bizClearBtn');
+
+    searchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+        searchResults.innerHTML = '';
+        clearBtn.textContent = query ? '✖' : '🔍';
+
+        if (!query) {
+            searchResults.style.display = 'none';
+            return;
+        }
+
+        const items = document.querySelectorAll('.card, .benefit-card');
+        let count = 0;
+
+        items.forEach((item) => {
+            const text = item.innerText.trim();
+            if (text.toLowerCase().includes(query)) {
+                count++;
+                const title = item.querySelector('h3, h4')?.innerText || text.slice(0, 40);
+                const div = document.createElement('div');
+                div.className = 'search-result-item';
+                div.innerHTML = `<strong>${title}</strong>`;
+                div.onclick = () => {
+                    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    item.style.borderColor = 'var(--orange-main)';
+                    item.style.boxShadow = '0 0 0 4px rgba(255,107,0,0.25)';
+                    setTimeout(() => item.style.boxShadow = '', 2000);
+                    searchResults.style.display = 'none';
+                };
+                searchResults.appendChild(div);
+            }
+        });
+
+        if (count === 0) {
+            searchResults.innerHTML = `<div class="search-result-item" style="color:var(--text-secondary);">Hakuna matokeo ya "${this.value}"</div>`;
+        }
+        searchResults.style.display = 'block';
+    });
+
+    clearBtn.onclick = () => {
+        if (searchInput.value) {
+            searchInput.value = '';
+            searchResults.style.display = 'none';
+            clearBtn.textContent = '🔍';
+            searchInput.focus();
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container')) searchResults.style.display = 'none';
+    });
+
+    /* =========================================
+       2. DRAWERS & MODALS CONTROLS
+       ========================================= */
+    function closeAllPopups() {
+        document.getElementById('globalOverlay').classList.remove('active');
+        document.querySelectorAll('.side-drawer').forEach(d => d.classList.remove('open'));
+        document.getElementById('authModal').classList.remove('open');
+    }
+
+    function toggleDrawer(drawerId) {
+        const drawer = document.getElementById(drawerId);
+        const isOpen = drawer.classList.contains('open');
+        closeAllPopups();
+        if (!isOpen) {
+            drawer.classList.add('open');
+            document.getElementById('globalOverlay').classList.add('active');
+        }
+    }
+
+    function openModal(modalId, tab = 'login') {
+        closeAllPopups();
+        document.getElementById(modalId).classList.add('open');
+        document.getElementById('globalOverlay').classList.add('active');
+        switchAuthTab(tab);
+    }
+
+    /* =========================================
+       3. NOTIFICATIONS LOGIC
+       ========================================= */
+    function updateNotifBadge() {
+        const unread = document.querySelectorAll('.notif-item.unread').length;
+        const badge = document.querySelector('.badge-dot');
+        const countText = document.getElementById('unreadCountText');
+        if (badge) {
+            badge.textContent = unread;
+            badge.style.display = unread > 0 ? 'flex' : 'none';
+        }
+        if (countText) countText.textContent = unread;
+    }
+
+    function readSingleNotif(el) {
+        el.classList.remove('unread');
+        updateNotifBadge();
+    }
+
+    function markAllRead() {
+        document.querySelectorAll('.notif-item.unread').forEach(el => el.classList.remove('unread'));
+        updateNotifBadge();
+    }
+
+    /* =========================================
+       4. ALIBABA-STYLE SETTINGS LOGIC
+       ========================================= */
+    function changeTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('biz_theme', theme);
+    }
+
+    function saveSetting(key, val) {
+        localStorage.setItem(key, val);
+    }
+
+    function applySettings() {
+        const curr = document.getElementById('currencySelect').value;
+        const country = document.getElementById('countrySelect').value;
+        alert(`Mipangilio imehifadhiwa!\nEneo: ${country} | Sarafu: ${curr}`);
+        closeAllPopups();
+    }
+
+    // Pakia mipangilio iliyohifadhiwa ukurasa ukifunguka
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('biz_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        if (document.getElementById('themeSelect')) document.getElementById('themeSelect').value = savedTheme;
+        if (localStorage.getItem('biz_currency')) document.getElementById('currencySelect').value = localStorage.getItem('biz_currency');
+        if (localStorage.getItem('biz_country')) document.getElementById('countrySelect').value = localStorage.getItem('biz_country');
+        if (localStorage.getItem('biz_lang')) document.getElementById('langSelect').value = localStorage.getItem('biz_lang');
+    });
+
+    /* =========================================
+       5. LOGIN & REGISTER (JISAJILI)
+       ========================================= */
+    function switchAuthTab(tab) {
+        document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+        document.getElementById('formLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('formSignup').classList.toggle('active', tab === 'signup');
+    }
+
+    function handleSignup(e) {
+        e.preventDefault();
+        const user = {
+            name: document.getElementById('regName').value,
+            biz: document.getElementById('regBiz').value,
+            phone: document.getElementById('regPhone').value,
+            pass: document.getElementById('regPass').value
+        };
+        localStorage.setItem('bizfasta_user', JSON.stringify(user));
+        alert(`Hongera ${user.name}! Akaunti ya "${user.biz}" imefunguliwa.`);
+        closeAllPopups();
+        // Kama una ukurasa wa dashboard.html, unaweza kuondoa alama ya // hapa chini:
+        // window.location.href = 'dashboard.html';
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const inputUser = document.getElementById('loginUser').value.trim();
+        const inputPass = document.getElementById('loginPass').value;
+        const saved = JSON.parse(localStorage.getItem('bizfasta_user') || 'null');
+
+        if (saved && (saved.phone === inputUser || saved.name === inputUser) && saved.pass === inputPass) {
+            alert(`Karibu tena, ${saved.name} (${saved.biz})!`);
+            closeAllPopups();
+            // window.location.href = 'dashboard.html';
+        } else if (!saved) {
+            alert('Hakuna akaunti iliyosajiliwa bado. Tafadhali bonyeza "Jisajili" kwanza.');
+            switchAuthTab('signup');
+        } else {
+            alert('Taarifa za kuingia si sahihi. Jaribu tena.');
+        }
+    }
+</script>
+/* =========================================
+   6. ONYESHA AKAUNTI MTUMIAJI AKISHAINGIA
+   ========================================= */
+function checkLoggedInUser() {
+    const saved = JSON.parse(localStorage.getItem('bizfasta_user') || 'null');
+    const actionsDiv = document.querySelector('.header-actions');
+
+    if (saved && actionsDiv) {
+        actionsDiv.innerHTML = `
+            <button class="icon-btn" onclick="toggleDrawer('notifDrawer')" title="Notifications">🔔<span class="badge-dot">3</span></button>
+            <button class="icon-btn" onclick="toggleDrawer('settingsDrawer')" title="Settings">⚙️</button>
+            <a href="dashboard.html" class="btn-orange">📊 ${saved.biz}</a>
+            <button class="btn-outline" onclick="logoutUser()" title="Toka">Toka</button>
+        `;
+        updateNotifBadge();
+
+<script>
+    // ... kodi zako za 1 hadi 5 ziko hapa juu ...
+
+    /* =========================================
+       6. ONYESHA AKAUNTI MTUMIAJI AKISHAINGIA
+       ========================================= */
+    function checkLoggedInUser() {
+        const saved = JSON.parse(localStorage.getItem('bizfasta_user') || 'null');
+        const actionsDiv = document.querySelector('.header-actions');
+
+        if (saved && actionsDiv) {
+            actionsDiv.innerHTML = `
+                <button class="icon-btn" onclick="toggleDrawer('notifDrawer')" title="Notifications">🔔<span class="badge-dot">3</span></button>
+                <button class="icon-btn" onclick="toggleDrawer('settingsDrawer')" title="Settings">⚙️</button>
+                <a href="dashboard.html" class="btn-orange">📊 ${saved.biz}</a>
+                <button class="btn-outline" onclick="logoutUser()" title="Toka">Toka</button>
+            `;
+            updateNotifBadge();
+        }
+    }
+
+    function logoutUser() {
+        if (confirm('Unataka kutoka kwenye akaunti yako?')) {
+            localStorage.removeItem('bizfasta_user');
+            location.reload();
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', checkLoggedInUser);
+</script>
+<script>
+    // 1. Soma taarifa za mtumiaji na sarafu kutoka localStorage
+    const user = JSON.parse(localStorage.getItem('bizfasta_user') || 'null');
+    const currency = localStorage.getItem('biz_currency') || 'TZS';
+
+    // 2. Kama hajajisajili/hajaingia, mrudishe ukurasa wa mwanzo (bizfasta.html)
+    if (!user) {
+        window.location.href = 'bizfasta.html';
+    } else {
+        // 3. Onyesha jina la biashara na sarafu kwenye Dashboard
+        // (Badilisha IDs hizi zilingane na zile ulizoweka kwenye dashboard.html)
+        const bizTitle = document.getElementById('dashBizName');
+        const userDisplay = document.getElementById('dashUserName');
+        
+        if (bizTitle) bizTitle.textContent = user.biz;
+        if (userDisplay) userDisplay.textContent = user.name;
+        
+        // Badilisha alama zote za sarafu zenye class="curr-label"
+        document.querySelectorAll('.curr-label').forEach(el => {
+            el.textContent = currency;
+        });
+    }
+</script>
+
+
+</body>
+</html>

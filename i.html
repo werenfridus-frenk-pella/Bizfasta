@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vifurushi na Bei — BizFasta™</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <style>
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+            --green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-link img {
+            height: 38px;
+            width: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-link span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ================= BANNER ================= */
+        .page-banner {
+            background: linear-gradient(135deg, var(--dark) 0%, #1f2937 100%);
+            color: var(--white);
+            padding: 45px 5%;
+            text-align: center;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .page-banner h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-banner h1 span {
+            color: var(--orange);
+        }
+
+        .page-banner p {
+            color: #d1d5db;
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        /* ================= PRICING GRID ================= */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 32px 26px;
+            border: 2px solid #e5e7eb;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: 0.25s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--orange);
+        }
+
+        .plan-card.popular {
+            border: 3px solid var(--orange);
+            box-shadow: 0 20px 40px rgba(255, 107, 0, 0.16);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .plan-desc {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .plan-price {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--orange);
+            margin-bottom: 4px;
+        }
+
+        .plan-price small {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 22px 0;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 18px;
+        }
+
+        .plan-features li {
+            margin-bottom: 12px;
+            padding-left: 26px;
+            position: relative;
+            font-size: 14.5px;
+            color: var(--text);
+        }
+
+        .plan-features li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .btn-plan {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            box-shadow: 0 6px 15px rgba(255, 107, 0, 0.28);
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-dark);
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .btn-dark:hover {
+            background: #000000;
+        }
+
+        /* ================= CURRENT PLAN STATUS ================= */
+        .active-plan-bar {
+            background: var(--orange-light);
+            border: 1.5px solid #fed7aa;
+            padding: 16px 22px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html">🏪 Biashara</a>
+            <a href="bidhaa.html">📦 Bidhaa</a>
+            <a href="mauzo.html">💰 Mauzo</a>
+            <a href="suppliers.html">🚚 Suppliers</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+            <a href="vifurushi.html" class="active">💳 Vifurushi</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <h1>Chagua Kifurushi Kinachofaa <span>Biashara Yako</span></h1>
+        <p>Anza bure leo, na uongeze nguvu kadiri biashara yako inavyokua. Hakuna gharama zilizofichwa.</p>
+    </section>
+
+    <div class="container">
+        <div class="active-plan-bar">
+            <div>
+                <small style="color: var(--muted); font-weight: 700;">KIFURUSHI CHAKO CHA SASA:</small><br>
+                <strong id="current-plan-label" style="font-size: 17px; color: var(--dark);">Starter (Bure — TZS 0/mwezi)</strong>
+            </div>
+            <span style="background: #d1fae5; color: #065f46; padding: 5px 14px; border-radius: 20px; font-weight: 700; font-size: 13px;">
+                ● Akaunti Iko Active
+            </span>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- KIFURUSHI 1: BURE (STARTER) -->
+            <div class="plan-card">
+                <div>
+                    <div class="plan-name">1. Starter (Micro Business)</div>
+                    <div class="plan-desc">Kwa wajasiriamali wadogo wanaoanza kuacha madaftari.</div>
+                    <div class="plan-price">TZS 0 <small>/ mwezi</small></div>
+
+                    <ul class="plan-features">
+                        <li>Kurekodi mauzo na matumizi ya kila siku</li>
+                        <li>Kusimamia bidhaa (hadi bidhaa 50)</li>
+                        <li>Risiti za kidijitali za wateja</li>
+                        <li>Mtumiaji 1 (Mmiliki wa biashara)</li>
+                        <li>Ripoti za msingi za siku</li>
+                    </ul>
+                </div>
+                <button class="btn-plan btn-dark" onclick="selectPlan('Starter (Bure — TZS 0/mwezi)')">Anza na Kifurushi Hiki</button>
+            </div>
+
+            <!-- KIFURUSHI 2: BIASHARA PRO (POPULAR) -->
+            <div class="plan-card popular">
+                <div class="popular-badge">🔥 KINACHOPENDWA ZAIDI</div>
+                <div>
+                    <div class="plan-name">2. Biashara Pro (SME)</div>
+                    <div class="plan-desc">Kwa maduka, migahawa, saluni na biashara zinazokua.</div>
+                    <div class="plan-price">TZS 15,000 <small>/ mwezi</small></div>
+
+                    <ul class="plan-features">
+                        <li>Bidhaa zisizo na kikomo (Unlimited Stock)</li>
+                        <li><strong>Online Store</strong> (Ukurasa wa kuuza mtandaoni)</li>
+                        <li>Kusimamia Wateja (CRM) na Wasambazaji (Suppliers)</li>
+                ● Akaunti Iko Active
+            </span>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- KIFURUSHI 1: BURE (STARTER) -->
+            <div class="plan-card">
+                <div>
+                    <div class="plan-name">1. Starter (Micro Business)</div>
+                    <div class="plan-desc">Kwa wajasiriamali wadogo wanaoanza kuacha madaftari.</div>
+                    <div class="plan-price">TZS 0 <small>/ mwezi</small></div>
+
+                    <ul class="plan-features">
+                        <li>Kurekodi mauzo na matumizi ya kila siku</li>
+                        <li>Kusimamia bidhaa (hadi bidhaa 50)</li>
+                        <li>Risiti za kidijitali za wateja</li>
+                        <li>Mtumiaji 1 (Mmiliki wa biashara)</li>
+                        <li>Ripoti za msingi za siku</li>
+                    </ul>
+                </div>
+                <button class="btn-plan btn-dark" onclick="selectPlan('Starter (Bure — TZS 0/mwezi)')">Anza na Kifurushi Hiki</button>
+            </div>
+
+            <!-- KIFURUSHI 2: BIASHARA PRO (POPULAR) -->
+            <div class="plan-card popular">
+                <div class="popular-badge">🔥 KINACHOPENDWA ZAIDI</div>
+                <div>
+                    <div class="plan-name">2. Biashara Pro (SME)</div>
+                    <div class="plan-desc">Kwa maduka, migahawa, saluni na biashara zinazokua.</div>
+                    <div class="plan-price">TZS 15,000 <small>/ mwezi</small></div>
+
+                    <ul class="plan-features">
+                        <li>Bidhaa zisizo na kikomo (Unlimited Stock)</li>
+                        <li><strong>Online Store</strong> (Ukurasa wa kuuza mtandaoni)</li>
+                        <li>Kusimamia Wateja (CRM) na Wasambazaji (Suppliers)</li>
+                        <li>Wafanyakazi hadi 5 wenye ruhusa tofauti</li>
+                        <li><strong>AI Business Assistant</strong> & Tahadhari za Stock</li>
+                    </ul>
+                </div>
+                <button class="btn-plan btn-orange" onclick="selectPlan('Biashara Pro — TZS 15,000/mwezi')">Chagua Biashara Pro &rarr;</button>
+            </div>
+
+            <!-- KIFURUSHI 3: ENTERPRISE -->
+            <div class="plan-card">
+                <div>
+                    <div class="plan-name">3. Enterprise (Large Business)</div>
+                    <div class="plan-desc">Kwa makampuni, wasambazaji wakubwa na maduka yenye matawi.</div>
+                    <div class="plan-price">TZS 45,000 <small>/ mwezi</small></div>
+
+                    <ul class="plan-features">
+                        <li>Matawi mengi (Multi-Branch Management)</li>
+                        <li>Wafanyakazi wasio na kikomo (Unlimited Roles)</li>
+                        <li>Ripoti za kina za fedha (P&L & Audit Trail)</li>
+                        <li>Integrations (Malipo ya simu & APIs)</li>
+                        <li>Msaada wa haraka wa kiufundi (24/7 Priority Support)</li>
+                    </ul>
+                </div>
+                <button class="btn-plan btn-dark" onclick="selectPlan('Enterprise — TZS 45,000/mwezi')">Chagua Enterprise</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const savedPlan = localStorage.getItem('bf_plan');
+        if (savedPlan) {
+            document.getElementById('current-plan-label').innerText = savedPlan;
+        }
+
+        function selectPlan(planName) {
+            localStorage.setItem('bf_plan', planName);
+            document.getElementById('current-plan-label').innerText = planName;
+            alert('Hongera! Umechagua kifurushi cha: ' + planName);
+            window.location.href = 'biashara.html';
+        }
+    </script>
+
+</body>
+</html>

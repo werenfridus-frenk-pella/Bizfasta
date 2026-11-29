@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kujua Bidhaa (Stock) — BizFasta</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <style>
+        :root {
+            --orange: #ff6b00;
+            --orange-dark: #e05a00;
+            --orange-light: #fff4eb;
+            --dark: #111827;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-link img {
+            height: 38px;
+            width: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-link span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ================= PAGE BANNER ================= */
+        .page-banner {
+            background: var(--dark);
+            color: var(--white);
+            padding: 40px 5%;
+            border-bottom: 5px solid var(--orange);
+        }
+
+        .page-banner h1 {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .page-banner p {
+            color: #d1d5db;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 35px 5%;
+        }
+
+        /* ================= STATS CARDS ================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid var(--orange);
+        }
+
+        .stat-card small {
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .stat-card h3 {
+            font-size: 26px;
+            color: var(--dark);
+            margin: 4px 0;
+        }
+
+        /* ================= PANELS & FORMS ================= */
+        .panel {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .panel h3 {
+            margin-bottom: 16px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff8500 0%, #ff5500 100%);
+            color: var(--white);
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-dark);
+        }
+
+        .btn-small {
+            background: var(--orange-light);
+            color: var(--orange);
+            border: 1px solid #fed7aa;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--orange-light);
+            color: var(--dark);
+        }
+
+        .badge-ok {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-low {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="bizfasta.html" class="logo-link">
+            <img src="logo-icon.png" alt="B" onerror="this.style.display='none'">
+            <div>BIZ<span>FASTA</span>™</div>
+        </a>
+
+        <nav>
+            <a href="bizfasta.html">🏠 Nyumbani</a>
+            <a href="biashara.html">🏪 Biashara</a>
+            <a href="bidhaa.html" class="active">📦 Bidhaa</a>
+            <a href="mauzo.html">💰 Mauzo</a>
+            <a href="watu.html">👥 Wateja & Staff</a>
+            <a href="ukuaji.html">📊 Ukuaji</a>
+            <a href="masoko.html">🌍 Masoko</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <h1>📦 Kujua Bidhaa Ulizonazo (Inventory & Stock)</h1>
+        <p>Mfano wa Duka la Viatu: Jua una viatu vingapi dukani na ni bidhaa zipi zimeisha.</p>
+    </section>
+
+    <div class="container">
+        <div class="stats-grid" id="stock-summary"></div>
+
+        <div class="panel">
+            <h3>+ Ongeza Bidhaa Mpya Dukani</h3>
+            <div class="form-row">
+                <input type="text" id="prod-name" placeholder="Jina la Kiatu (mf. Jordan 1 Retro)">
+                <input type="number" id="prod-qty" placeholder="Idadi (Jozi)">
+                <input type="number" id="prod-price" placeholder="Bei ya Kuuza (TZS)">
+                <button class="btn-orange" onclick="addProduct()">Hifadhi Bidhaa</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>
+                <span>Orodha ya Viatu Vilivyopo Dukani</span>
+                <input type="text" id="search-box" onkeyup="renderStock()" placeholder="🔍 Tafuta jina la kiatu..." style="max-width: 250px;">
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bidhaa (Kiatu)</th>
+                        <th>Idadi Iliyobaki</th>
+                        <th>Bei ya Kuuza</th>
+                        <th>Hali ya Stock</th>
+                        <th>Ongeza Mzigo</th>
+                    </tr>
+                </thead>
+                <tbody id="stock-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let products = JSON.parse(localStorage.getItem('bf_products')) || [
+            { id: 1, name: "Nike Airforce 1 (White)", qty: 2, price: 45000, icon: "👟" },
+            { id: 2, name: "Adidas Ultraboost", qty: 18, price: 65000, icon: "👟" },
+            { id: 3, name: "Viatu vya Ngozi (Official)", qty: 12, price: 85000, icon: "👞" },
+            { id: 4, name: "Vans Old Skool Black", qty: 0, price: 40000, icon: "👟" }
+        ];
+
+        function saveProducts() {
+            localStorage.setItem('bf_products', JSON.stringify(products));
+        }
+
+        function renderStock() {
+            saveProducts();
+            const totalJozi = products.reduce((sum, p) => sum + p.qty, 0);
+            const outOfStock = products.filter(p => p.qty === 0).length;
+            const lowStock = products.filter(p => p.qty > 0 && p.qty <= 3).length;
+
+            document.getElementById('stock-summary').innerHTML = `
+                <div class="stat-card">
+                    <small>Una Viatu Vingapi Dukani?</small>
+                    <h3>Jozi ${totalJozi}</h3>
+                    <span style="color: #10b981; font-size: 13px; font-weight: 600;">Aina ${products.length} za viatu</span>
+                </div>
+                <div class="stat-card">
+                    <small>Bidhaa Zilizokaribia Kuisha</small>
+                    <h3>Aina ${lowStock}</h3>
+                    <span style="color: #f59e0b; font-size: 13px; font-weight: 600;">Zimebaki chini ya jozi 3</span>
+                </div>
+                <div class="stat-card">
+                    <small>Ni Bidhaa Zipi Zimeisha?</small>
+                    <h3>Aina ${outOfStock}</h3>
+id="stock-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let products = JSON.parse(localStorage.getItem('bf_products')) || [
+            { id: 1, name: "Nike Airforce 1 (White)", qty: 2, price: 45000, icon: "👟" },
+            { id: 2, name: "Adidas Ultraboost", qty: 18, price: 65000, icon: "👟" },
+            { id: 3, name: "Viatu vya Ngozi (Official)", qty: 12, price: 85000, icon: "👞" },
+            { id: 4, name: "Vans Old Skool Black", qty: 0, price: 40000, icon: "👟" }
+        ];
+
+        function saveProducts() {
+            localStorage.setItem('bf_products', JSON.stringify(products));
+        }
+
+        function renderStock() {
+            saveProducts();
+            const totalJozi = products.reduce((sum, p) => sum + p.qty, 0);
+            const outOfStock = products.filter(p => p.qty === 0).length;
+            const lowStock = products.filter(p => p.qty > 0 && p.qty <= 3).length;
+
+            document.getElementById('stock-summary').innerHTML = `
+                <div class="stat-card">
+                    <small>Una Viatu Vingapi Dukani?</small>
+                    <h3>Jozi ${totalJozi}</h3>
+                    <span style="color: #10b981; font-size: 13px; font-weight: 600;">Aina ${products.length} za viatu</span>
+                </div>
+                <div class="stat-card">
+                    <small>Bidhaa Zilizokaribia Kuisha</small>
+                    <h3>Aina ${lowStock}</h3>
+                    <span style="color: #f59e0b; font-size: 13px; font-weight: 600;">Zimebaki chini ya jozi 3</span>
+                </div>
+                <div class="stat-card">
+                    <small>Ni Bidhaa Zipi Zimeisha?</small>
+                    <h3>Aina ${outOfStock}</h3>
+                    <span style="color: #ef4444; font-size: 13px; font-weight: 600;">Zinahitaji kuagizwa sasa</span>
+                </div>
+            `;
+
+            const q = document.getElementById('search-box').value.toLowerCase();
+            const list = products.filter(p => p.name.toLowerCase().includes(q));
+
+            document.getElementById('stock-table').innerHTML = list.map(p => {
+                let statusBadge = '<span class="badge-ok">Zipo za Kutosha</span>';
+                if (p.qty === 0) statusBadge = '<span class="badge-low">Zimeisha (0)</span>';
+                else if (p.qty <= 3) statusBadge = '<span class="badge-low">Zinakaribia Kuisha!</span>';
+
+                return `
+                    <tr>
+                        <td><strong>${p.icon} ${p.name}</strong></td>
+                        <td><strong>Jozi ${p.qty}</strong></td>
+                        <td>TZS ${p.price.toLocaleString()}</td>
+                        <td>${statusBadge}</td>
+                        <td><button class="btn-small" onclick="restock(${p.id})">+ Ongeza Jozi 5</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function addProduct() {
+            const name = document.getElementById('prod-name').value.trim();
+            const qty = parseInt(document.getElementById('prod-qty').value);
+            const price = parseInt(document.getElementById('prod-price').value);
+
+            if (!name || isNaN(qty) || isNaN(price)) {
+                alert("Tafadhali jaza jina la kiatu, idadi na bei.");
+                return;
+            }
+            products.unshift({ id: Date.now(), name, qty, price, icon: "👟" });
+            document.getElementById('prod-name').value = "";
+            document.getElementById('prod-qty').value = "";
+            document.getElementById('prod-price').value = "";
+            renderStock();
+        }
+
+        function restock(id) {
+            const item = products.find(p => p.id === id);
+            if (item) item.qty += 5;
+            renderStock();
+        }
+
+        renderStock();
+    </script>
+
+</body>
+</html>
